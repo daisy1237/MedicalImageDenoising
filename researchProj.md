@@ -630,6 +630,84 @@ In implementare, gradientii sunt estimati folosind operatorul Sobel.
 O valoare mai mica indica o diferenta mai redusa intre contururile imaginii originale si cele ale imaginii filtrate.
 Aceasta metrica este relevanta pentru cercetarea noastra deoarece structurile anatomice fine pot fi afectate de filtrare chiar si atunci cand diferentele globale de intensitate sunt reduse.
 
+### 5.3.1. Exemplu experimental sintetic
+
+Pentru ilustrarea metodei propuse a fost realizat un
+experiment pe imagini artificiale de dimensiune 64 x 64
+pixeli, care simuleaza prezenta unei structuri anatomice
+subtiri.
+
+**Etapa 1. Construirea hartii probabilistice**
+
+Au fost generate trei masti binare de antrenare, fiecare
+continand o linie orizontala cu grosimea de un pixel.
+In doua dintre masti, structura se afla pe aceeasi
+pozitie, iar in a treia este deplasata cu un pixel.
+
+Considerand toate pozitiile valide, harta probabilistica
+este calculata prin:
+
+$$P(x,y)=\frac{M_1(x,y)+M_2(x,y)+M_3(x,y)}{3}$$
+
+Astfel, se obtin probabilitati de 2/3 in regiunea
+in care structura apare in doua masti, 1/3 in regiunea
+in care apare intr-o singura masca si 0 in rest.
+
+**Etapa 2. Generarea imaginii de test**
+
+A fost construita o imagine artificiala separata,
+continand o linie de intensitate 0.25 pe un fundal
+uniform de intensitate 0.65.
+
+Peste aceasta imagine a fost adaugat zgomot Gaussian
+cu abaterea standard $\sigma_n=0.08$, utilizand
+un seed fix pentru reproductibilitate.
+
+**Etapa 3. Aplicarea filtrelor**
+
+Asupra imaginii zgomotoase au fost aplicate doua
+filtre Gaussiene:
+
+- Weak Gaussian: nucleu 3 x 3, $\sigma=0.6$;
+- Strong Gaussian: nucleu 7 x 7, $\sigma=1.8$.
+
+Rezultatul adaptiv este calculat folosind varianta
+de baza a metodei propuse:
+
+$$I_a(x,y)=P(x,y)I_w(x,y)+(1-P(x,y))I_s(x,y)$$
+
+In regiunile cu probabilitate ridicata, filtrarea
+slaba primeste o pondere mai mare, iar in regiunile
+cu probabilitate zero este utilizata filtrarea
+puternica.
+
+![Exemplu experimental sintetic](results/synthetic_example/synthetic_example.png)
+
+*Construirea hartii probabilistice si aplicarea
+filtrarii adaptive pe imagini artificiale.*
+
+**Etapa 4. Evaluarea rezultatelor**
+
+| Metoda | PSNR global (dB) | PSNR structura (dB) |
+|---|---:|---:|
+| Noisy | 21.959 | 22.617 |
+| Weak Gaussian | 27.028 | 17.365 |
+| Strong Gaussian | 28.398 | 10.383 |
+| Adaptive Direct | 30.726 | 14.427 |
+
+Metoda adaptiva obtine cea mai buna valoare PSNR
+globala si conserva structura subtire mai bine
+decat filtrarea Gaussiana puternica.
+
+Totusi, filtrarea slaba conserva mai bine structura
+decat metoda adaptiva, iar imaginea zgomotoasa obtine
+cel mai bun PSNR in aceasta regiune, evidentiind
+sensibilitatea structurilor foarte subtiri la netezire.
+
+Scopul experimentului este ilustrarea mecanismului
+de functionare al metodei, nu demonstrarea
+superioritatii sale generale.
+
 ## 5.4. Experimente pe imagini retiniene DRIVE
 
 Primul studiu de caz urmareste evaluarea metodei adaptive pe imagini retiniene, cu accent pe conservarea vaselor sanguine. Aceste structuri reprezinta un exemplu relevant pentru cercetare, deoarece vasele subtiri pot avea un contrast redus si pot fi afectate de aplicarea unei filtrari prea puternice.
