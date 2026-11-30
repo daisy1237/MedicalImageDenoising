@@ -172,3 +172,5 @@ def tuneAlpha():
 
     return bestAlpha
 
+if __name__ == "__main__":
+    tuneAlpha()

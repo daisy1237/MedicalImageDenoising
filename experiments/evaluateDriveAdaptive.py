@@ -12,7 +12,8 @@ from src.driveAlignment import (
     alignDriveImage
 )
 
-
+# Selected using leave-one-out validation
+# on DRIVE training images (mean vessel PSNR).
 BEST_ALPHA = 0.5
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

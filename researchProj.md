@@ -502,7 +502,7 @@ Sunt comparate urmatoarele variante:
 * Adaptive Smoothed Tuned – varianta netezita, cu parametrul de protectie (alpha=0.5).
 * Noise-Aware Control – combinare a celor doua filtre folosind o pondere constanta, fara adaptare spatiala.
 
-Parametrul $\alpha$ a fost selectat pe datele de antrenare, prin procedura leave-one-out descrisa in sectiunea 4.6, fara utilizarea imaginilor de test.
+Parametrul $\alpha$ = 0.5 a fost selectat pe datele de antrenare, prin procedura leave-one-out descrisa in sectiunea 4.6, fara utilizarea imaginilor de test.
 
 ### Configurarea experimentelor OCT
 

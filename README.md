@@ -53,7 +53,13 @@ The final evaluation used 20 DRIVE test images.
 
 The adaptive method achieved small average improvements, especially for thin-vessel centerline reconstruction.
 
-The results are exploratory because the final weighting factor was selected using DRIVE test results.
+The weighting factor was subsequently validated using
+leave-one-out cross-validation on the 20 DRIVE training
+images, selecting alpha = 0.5 based on mean vessel PSNR.
+
+The DRIVE test set was previously used during exploratory
+experiments. Further validation on an independent dataset
+is therefore needed.
 
 ## Technologies
 
@@ -72,6 +78,12 @@ For the final DRIVE evaluation:
 
 ```bash
 python -m experiments.evaluateDriveAdaptive
+```
+
+To reproduce the alpha selection using training images:
+
+```bash
+python -m experiments.tuneDriveAlpha
 ```
 
 To generate the final figures:
