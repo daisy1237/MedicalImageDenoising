@@ -80,7 +80,7 @@ Capitolul 2 prezinta fundamentele teoretice, iar capitolul 3 analizeaza cercetar
 
 Imaginile medicale reprezinta informatii despre structurile anatomice prin intermediul intensitatilor pixelilor, in cazul imaginilor bidimensionale, sau ale voxelilor, in cazul imaginilor tridimensionale.
 
-In functie de tehnologia de achizitie, imaginile pot prezenta diferite tipuri de zgomot [3]:
+In functie de tehnologia de achizitie, imaginile pot prezenta diferite tipuri de zgomot (Fan et al., 2019):
 
 - **Zgomot Gaussian** – variatii ale intensitatilor descrise printr-o distributie normala.
 - **Zgomot Poisson** – apare in procesele de achizitie bazate pe detectarea unui numar finit de fotoni, fiind dependent de intensitatea semnalului.
@@ -95,7 +95,7 @@ unde $\sigma_n$ reprezinta deviatia standard a zgomotului. Alegerea acestui mode
 
 ## 2.2. Metode clasice de reducere a zgomotului
 
-Metodele clasice de reducere a zgomotului utilizeaza proprietatile spatiale si de intensitate ale imaginilor. In cadrul cercetarii sunt analizate trei metode principale [3].
+Metodele clasice de reducere a zgomotului utilizeaza proprietatile spatiale si de intensitate ale imaginilor. In cadrul cercetarii sunt analizate trei metode principale (Fan et al., 2019).
 
 ### Filtrarea Gaussiana
 
@@ -112,13 +112,13 @@ Filtrarea bilaterala stabileste ponderea pixelilor vecini pe baza a doua criteri
 - Distanta spatiala dintre pixeli.
 - Diferenta dintre intensitatile pixelilor.
 
-Astfel, pixelii cu intensitati foarte diferite contribuie mai putin la rezultatul filtrarii, permitand o conservare mai buna a contururilor [6].
+Astfel, pixelii cu intensitati foarte diferite contribuie mai putin la rezultatul filtrarii, permitand o conservare mai buna a contururilor (He et al., 2017).
 
 ### Non-Local Means (NLM)
 
 Metoda Non-Local Means reduce zgomotul prin identificarea unor regiuni similare din imagine, nu doar prin analiza pixelilor aflati in vecinatatea imediata.
 
-Regiunile cu un grad ridicat de similaritate primesc ponderi mai mari in calculul intensitatii finale. Metoda poate conserva detaliile si texturile, dar prezinta un cost computational mai ridicat [8, 13].
+Regiunile cu un grad ridicat de similaritate primesc ponderi mai mari in calculul intensitatii finale. Metoda poate conserva detaliile si texturile, dar prezinta un cost computational mai ridicat (Lepcha et al., 2023; Lepcha et al., 2025).
 
 ## 2.3. Metode adaptive de reducere a zgomotului
 
@@ -133,7 +133,7 @@ Adaptarea poate fi realizata pe baza:
 
 Principiul general consta in aplicarea unei filtrari mai puternice in regiunile omogene si a unei filtrari mai slabe in regiunile care contin detalii importante.
 
-Utilizarea informatiilor anterioare despre imagine [1] si adaptarea filtrarii la nivelul zgomotului [5] reprezinta doua directii relevante pentru abordarea propusa in aceasta cercetare.
+Utilizarea informatiilor anterioare despre imagine (Tao et al., 2020) si adaptarea filtrarii la nivelul zgomotului (Lew et al., 2024) reprezinta doua directii relevante pentru abordarea propusa in aceasta cercetare.
 
 ## 2.4. Identificarea si conservarea structurilor anatomice fine
 
@@ -146,7 +146,7 @@ In cadrul cercetarii sunt analizate doua categorii de structuri:
 
 Identificarea acestor structuri poate fi realizata cu ajutorul mastilor anatomice binare, in care valoarea 1 indica prezenta structurii de interes, iar valoarea 0 indica absenta acesteia.
 
-Prin alinierea si agregarea mai multor masti anatomice se poate construi o harta statistica de probabilitate. Aceasta descrie frecventa de aparitie a unei structuri in fiecare pozitie spatiala, folosind un principiu similar celui utilizat in construirea atlaselor anatomice probabilistice [12].
+Prin alinierea si agregarea mai multor masti anatomice se poate construi o harta statistica de probabilitate. Aceasta descrie frecventa de aparitie a unei structuri in fiecare pozitie spatiala, folosind un principiu similar celui utilizat in construirea atlaselor anatomice probabilistice (Van Leemput, 2009).
 
 O astfel de harta permite diferentierea regiunilor in functie de probabilitatea prezentei structurilor de interes, fara a necesita cunoasterea localizarii exacte a acestora in fiecare imagine noua.
 
@@ -156,21 +156,33 @@ Conservarea structurilor fine trebuie evaluata separat de calitatea globala a im
 
 Reducerea zgomotului reprezinta o etapa importanta in prelucrarea imaginilor medicale, deoarece calitatea acestora influenteaza atat interpretarea vizuala, cat si rezultatele algoritmilor de analiza automata. Una dintre principalele dificultati este eliminarea zgomotului fara pierderea informatiilor anatomice relevante, in special a structurilor de dimensiuni reduse, precum vase de sange subtiri sau limitele dintre straturile retiniene.
 
-In literatura de specialitate au fost propuse numeroase metode de reducere a zgomotului, de la filtre spatiale clasice pana la tehnici adaptive si metode bazate pe invatare automata. Aceste abordari urmaresc imbunatatirea calitatii imaginilor, insa nu toate tin cont in mod explicit de localizarea structurilor anatomice care trebuie conservate. Fan si alti colaboratori [3] prezinta o analiza a acestor principale tehnici de reducere a zgomotului, evidentiind diferentele dintre metodele traditionale si cele bazate pe invatare.
+In literatura de specialitate au fost propuse numeroase metode de reducere a zgomotului, de la filtre spatiale clasice pana la tehnici adaptive si metode bazate pe invatare automata. Aceste abordari urmaresc imbunatatirea calitatii imaginilor, insa nu toate tin cont in mod explicit de localizarea structurilor anatomice care trebuie conservate. Fan si alti colaboratori (Fan et al., 2019) prezinta o analiza a acestor principale tehnici de reducere a zgomotului, evidentiind diferentele dintre metodele traditionale si cele bazate pe invatare.
 
 ## 3.1. Metode existente de reducere a zgomotului in imagistica medicala
 
 Una dintre cele mai simple metode de reducere a zgomotului este filtrarea Gaussiana, care inlocuieste valoarea fiecarui pixel cu o medie ponderata a valorilor vecine. Metoda este eficienta in diminuarea zgomotului de frecventa inalta si are un cost computational relativ mic. Principalul dezavantaj este estomparea contururilor si a detaliilor fine, deoarece filtrarea este aplicata fara a diferentia intre zgomot si structuri anatomice.
 
-Pentru a elimina problema mentionata anterior, avem filtrarea bilaterala, care utilizeaza atat distanta spatiala dintre pixeli, cat si diferenta dintre intensitatile acestora. Astfel, pixelii cu intensitati foarte diferite au o influenta mai mica asupra rezultatului, ceea ce permite conservarea mai buna a contururilor. Spre exemplu, metoda de reducere a zgomotului in imagini retiniene, propusa de He si alti colaboratori [6], este bazata pe un filtru bilateral cu un nucleu spatial orientat optim. 
+Pentru a elimina problema mentionata anterior, avem filtrarea bilaterala, care utilizeaza atat distanta spatiala dintre pixeli, cat si diferenta dintre intensitatile acestora. Astfel, pixelii cu intensitati foarte diferite au o influenta mai mica asupra rezultatului, ceea ce permite conservarea mai buna a contururilor. Spre exemplu, metoda de reducere a zgomotului in imagini retiniene, propusa de He et al., 2017, este bazata pe un filtru bilateral cu un nucleu spatial orientat optim. 
+Principiul conservarii contururilor este utilizat si in
+metodele de reconstructie CT bazate pe Bilateral Weighted
+Relative Total Variation (He et al., 2023).
 
-O alta abordare importanta esre Non-Local Means (NLM). Spre deosebire de metodele care folosesc doar vecinatatea imediata a unui pixel, NLM cauta regiuni similare in imagine atunci cand elimina zgomotul. Spre exemplu, au fost propuse variante pentru imagini CT cu doza redusa, care combina NLM cu procesarea morfologica a reziduurilor [13]. 
+O alta abordare importanta esre Non-Local Means (NLM). Spre deosebire de metodele care folosesc doar vecinatatea imediata a unui pixel, NLM cauta regiuni similare in imagine atunci cand elimina zgomotul. Spre exemplu, au fost propuse variante pentru imagini CT cu doza redusa, care combina NLM cu procesarea morfologica a reziduurilor (Lepcha et al., 2023). 
 
 NLM a fost adaptat pentru imagini medicale RMN tridimensionale, propunand o implementare optimizata pe blocuri. Aceasta reduce timpul de procesare si permite aplicarea metodei asupra volumelor medicale, pastrand avantajele filtrarii bazate pe similaritatea regiunilor.
+Au fost investigate si variante NLM care integreaza
+informatii suplimentare despre similaritatea pixelilor,
+in scopul reducerii zgomotului din imaginile CT
+(Lepcha et al., 2025).
 
-Au fost dezvoltate si metode care adapteaza filtrarea in functie de caracteristile zgomotului, cum ar fi filtrul Gaussian-Wiener adaptiv propus de Lew si alti colaboratori [5]. Acesta e dedicat imaginilor CT afectate de zgomot Gaussian. Este o directie relevanta, deoarece arata ca intensitatea filtrarii poate fi ajustata in functie de proprietatile imaginii, in loc sa fie aplicata uniform.
+Au fost dezvoltate si metode care adapteaza filtrarea in functie de caracteristile zgomotului, cum ar fi filtrul Gaussian-Wiener adaptiv propus de Lew et al., 2024. Acesta e dedicat imaginilor CT afectate de zgomot Gaussian. Este o directie relevanta, deoarece arata ca intensitatea filtrarii poate fi ajustata in functie de proprietatile imaginii, in loc sa fie aplicata uniform.
 
-Mai recent, au fost dezvoltate metode bazate pe retele neuronale, capabile sa invete caracteristicile zgomotului si a imaginilor. Un exemplu este metoda propusa de Liu si alti colaboratori [9], care se bazeaza pe o versiune imbunatatita a retelei DD-Net, combinata cu un mecanism de filtrare locala. Avem si alte abordari similare, care urmaresc reducerea zgomotului si accentuarea contururilor in imagini CT ale coloanei lombare simultan (Yeoh si alti colaboratori) [15].
+Mai recent, au fost dezvoltate metode bazate pe retele neuronale, capabile sa invete caracteristicile zgomotului si a imaginilor. Un exemplu este metoda propusa de Liu et al., 2022, care se bazeaza pe o versiune imbunatatita a retelei DD-Net, combinata cu un mecanism de filtrare locala. Avem si alte abordari similare, care urmaresc reducerea zgomotului si accentuarea contururilor in imagini CT ale coloanei lombare simultan (Yeoh et al., 2021).
+Alte abordari utilizeaza retele generative adversariale
+si functii de pierdere hibride pentru reducerea zgomotului
+(Li et al., 2021), precum si metode de invatare
+nesupervizata pentru imagini RMN
+(Moreno López et al., 2021).
 
 Cu toate acestea, metodele bazate pe invatare automata necesita un proces de antrenare si pot avea performante diferite in functie de caracteristicile datelor utilizate. Din acest motiv, metodele clasice si adaptive raman relevante.
 
@@ -182,11 +194,11 @@ In cadrul cercetarii noastre, filtrele Gaussian, Bilateral si Non-Local Means su
 
 ## 3.2. Utilizarea informatiilor anatomice si a hartilor de probabilitate
 
-O parte relevanta a cercetarii noastre este utilizarea informatiilor anatomice pentru a imbunatati procesarea imaginilor medicale. Exista metode iterative de reducere a zgomotului in imagini CT [1] care utilizeaza cunostinte anterioare despre imagine. Este sustinuta ideea ca informatiile suplimentare pot contribui la imbunatatirea procesului de denoising.
+O parte relevanta a cercetarii noastre este utilizarea informatiilor anatomice pentru a imbunatati procesarea imaginilor medicale. Exista metode iterative de reducere a zgomotului in imagini CT (Tao et al., 2020) care utilizeaza cunostinte anterioare despre imagine. Este sustinuta ideea ca informatiile suplimentare pot contribui la imbunatatirea procesului de denoising.
 
-In cazul imaginilor retiniene, identificarea vaselor sanguine reprezinta o problema importanta, deoarece acestea pot avea dimensiuni reduse si un contrast scazut fata de tesuturile inconjuratoare. Tian impreuna cu alti colaboratori [2] au propus o metoda de segmentare a vaselor retiniene care combina o varianta imbunatatita a filtrului Frangi cu operatii de morfologie matematica. Desi obiectivul principal este segmentarea, lucrarea evidentiaza importanta identificarii structurilor vasculare fine.
+In cazul imaginilor retiniene, identificarea vaselor sanguine reprezinta o problema importanta, deoarece acestea pot avea dimensiuni reduse si un contrast scazut fata de tesuturile inconjuratoare. Tian impreuna cu alti colaboratori (Tian et al., 2021) au propus o metoda de segmentare a vaselor retiniene care combina o varianta imbunatatita a filtrului Frangi cu operatii de morfologie matematica. Desi obiectivul principal este segmentarea, lucrarea evidentiaza importanta identificarii structurilor vasculare fine.
 
-O alta abordare este utilizarea atlaselor anatomice probabilistice. A fost studiata construirea atlaselor cerebrale pornind de la imagini etichetate manual [12], utilizandu-se inferenta Bayesiana. Este de remarcat ca este necesara alinierea imaginilor pentru estimarea corecta a distributiei spatiale a structurilor anatomice cerebrale.
+O alta abordare este utilizarea atlaselor anatomice probabilistice. A fost studiata construirea atlaselor cerebrale pornind de la imagini etichetate manual (Van Leemput, 2009), utilizandu-se inferenta Bayesiana. Este de remarcat ca este necesara alinierea imaginilor pentru estimarea corecta a distributiei spatiale a structurilor anatomice cerebrale.
 
 Aceasta idee este destul de apropiata de principiul utilizat in cercetarea noastra. Pornind de la mai multe imagini medicale si masti anatomice corespunzatoare, se poate estima frecventa de aparitie a unei structuri in fiecare pozitie a unui sistem de referinta comun. Spre deosebire de o masca binara, o harta de probabilitate permite reprezentarea graduala a prezentei unei structuri anatomice. Regiunile cu probabilitate ridicata pot indica zone in care este necesara o atentie sporita pentru conservarea detaliilor.
 
@@ -196,18 +208,18 @@ Totusi, exista o diferenta importanta inre utilizarea atlaselor pentru segmentar
 
 Metodele prezentate in literatura urmaresc reducerea zgomotului prin strategii diferite. Filtrele clasice folosesc proprietatile locale ale imaginii, metodele bazate pe NLM exploateaza similaritati intre regiuni, iar metodele bazate pe deep learning incearca sa invete relatia dintre imaginile zgomotoase si cele de calitate superioara. In continuare, insa, conservarea structurilor anatomice fine ramane o provocare, in special atunci cand acestea au un contrast redus sau dimensiuni apropiate de nivelul detaliilor afectate de zgomot.
 
-Lucrarea lui Liu si a altor colaboratori [9] este relevanta in comparatia cu abordarea noastra, deoarece urmareste explicit restaurarea structurilor subtiri. Diferenta principala consta in mecanismele utilizate: autorii folosesc o retea neuronala si un mecanism de filtrare locala in timpul antrenarii, in timp ce metoda noastra utilizeaza o harta statistica a structurilor anatomice pentru a controla direct intensitatea filtrarii, fara antrenarea unei retele neuronale. Cercetarea noastra exploreaza o forma specifica de informatie anterioara: probabilitatea spatiala de aparitie a structurilor anatomice fine.
+Lucrarea lui Liu si a altor colaboratori (Liu et al., 2022) este relevanta in comparatia cu abordarea noastra, deoarece urmareste explicit restaurarea structurilor subtiri. Diferenta principala consta in mecanismele utilizate: autorii folosesc o retea neuronala si un mecanism de filtrare locala in timpul antrenarii, in timp ce metoda noastra utilizeaza o harta statistica a structurilor anatomice pentru a controla direct intensitatea filtrarii, fara antrenarea unei retele neuronale. Cercetarea noastra exploreaza o forma specifica de informatie anterioara: probabilitatea spatiala de aparitie a structurilor anatomice fine.
 
 Comparatia conceptuala dintre metode este prezentata in tabelul urmator:
 
 | Metoda | Principiul utilizat                                    | Diferenta fata de abordarea propusa |
 | --- |--------------------------------------------------------| --- |
-| Filtrare bilaterala adaptata [6] | Filtrare orientata in functie de caracteristicile locale | Nu utilizeaza o harta statistica obtinuta din adnotari anatomice multiple|
-| NLM cu procesare morfologica [13] | Similaritate non-locala si prelucrarea reziduurilor    | Nu controleaza filtrarea prin probabilitati anatomice spatiale|
-| Gaussian-Wiener adaptiv [5] | Adaptarea filtrarii la caracteristicile zgomotului     | Adaptarea nu este ghidata de frecventa aparitiei structurilor anatomice|
-| Prior knowledge aware denoising [1] | Utilizarea cunostintelor anterioare in filtrarea iterativa| Utilizeaza o alta forma de informatie anterioara|
-| Improved DD-Net [9] | Reteaua neuronala si mecanism de filtrare locala| Necesita antrenare; metoda noastra foloseste filtrare ghidata de o harta statistica|
-| Atlase probabilistice [12] | Modelarea distributiei spatiale a structurilor anatomice| Sunt utilizate pentru modelare anatomica, nu direct pentru controlul filtrarii|
+| Filtrare bilaterala adaptata (He et al., 2017) | Filtrare orientata in functie de caracteristicile locale | Nu utilizeaza o harta statistica obtinuta din adnotari anatomice multiple|
+| NLM cu procesare morfologica (Lepcha et al., 2023) | Similaritate non-locala si prelucrarea reziduurilor    | Nu controleaza filtrarea prin probabilitati anatomice spatiale|
+| Gaussian-Wiener adaptiv (Lew et al., 2024) | Adaptarea filtrarii la caracteristicile zgomotului     | Adaptarea nu este ghidata de frecventa aparitiei structurilor anatomice|
+| Prior knowledge aware denoising (Tao et al., 2020) | Utilizarea cunostintelor anterioare in filtrarea iterativa| Utilizeaza o alta forma de informatie anterioara|
+| Improved DD-Net (Liu et al., 2022) | Reteaua neuronala si mecanism de filtrare locala| Necesita antrenare; metoda noastra foloseste filtrare ghidata de o harta statistica|
+| Atlase probabilistice (Van Leemput, 2009) | Modelarea distributiei spatiale a structurilor anatomice| Sunt utilizate pentru modelare anatomica, nu direct pentru controlul filtrarii|
 | Metoda propusa | Filtrare adaptiva ghidata de probabilitati anatomice| Combina harti statistice cu filtre conventionale, fara retele neuronale|
 
 Abordarea propusa in aceasta cercetare urmareste sa combine avantajele filtrelor conventionale cu informatiile obtinute din adnotarile anatomice. In regiunile in care probabilitatea de aparitie a unei structuri fine este ridicata, filtrarea este redusa pentru a limita estomparea. In celelalte regiuni poate fi aplicata o filtrare mai puternica, care sa elimine zgomotul. Scopul principal este obtinerea unei conservari mai bune a structurilor anatomice fine, fara deteriorarea semnificative a calitatii globale a imaginii. Aceasta reprezinta ipoteza care sta la baza experimentelor prezentate in capitolele urmatoare.
@@ -238,7 +250,7 @@ Ipoteza cercetarii este ca utilizarea unei harti statistice de probabilitate a s
 2. Utilizarea acestor harti pentru adaptarea intensitatii filtrarii in functie de regiunea analizata.
 3. Evaluarea calitatii imaginilor rezultate, atat la nivel global, cat si separat pentru structurile anatomice de interes.
 
-Abordarea este inspirata de utilizarea informatiilor anterioare in procesarea imaginilor medicale [1] si de principiile modelarii probabilistice a structurilor anatomice [12]. Diferenta consta in utilizarea directa a probabilitatilor estimate pentru controlul filtrarii.
+Abordarea este inspirata de utilizarea informatiilor anterioare in procesarea imaginilor medicale (Tao et al., 2020) si de principiile modelarii probabilistice a structurilor anatomice (Van Leemput, 2009). Diferenta consta in utilizarea directa a probabilitatilor estimate pentru controlul filtrarii.
 
 ## 4.2. Descrierea generala a abordarii propuse
 
@@ -282,9 +294,9 @@ Pentru evaluarea metodei propuse au fost selectate seturi de date medicale care 
 
 ### Setul de date DRIVE
 
-DRIVE (Digital Retinal Images for Vessel Extraction) [16] contine imagini retiniene de fund de ochi si adnotari ale vaselor sanguine. Setul este utilizat frecvent in cercetari privind segmentarea vasculara, fiind relevant si pentru analiza conservarii vaselor fine.
+DRIVE (Digital Retinal Images for Vessel Extraction) (Staal et al., 2004) contine imagini retiniene de fund de ochi si adnotari ale vaselor sanguine. Setul este utilizat frecvent in cercetari privind segmentarea vasculara, fiind relevant si pentru analiza conservarii vaselor fine.
 
-In cadrul proiectului sunt utilizate cele 20 de imagini de antrenare pentru construirea hartii probabilistice si cele 20 de imagini de test pentru evaluarea metodei. Pregatirea imaginilor presupune identificarea regiunii retiniene valide, utilizarea mastilor vasculare si alinierea imaginilor pe baza pozitiei discului optic. Aceasta aliniere este necesara deoarece pozitia si orientarea structurilor anatomice variaza intre imagini. Pentru analiza structurilor vasculare au fost luate in considerare si adnotarile RITE [18], utilizate in cercetari privind segmentarea si analiza vaselor retiniene.
+In cadrul proiectului sunt utilizate cele 20 de imagini de antrenare pentru construirea hartii probabilistice si cele 20 de imagini de test pentru evaluarea metodei. Pregatirea imaginilor presupune identificarea regiunii retiniene valide, utilizarea mastilor vasculare si alinierea imaginilor pe baza pozitiei discului optic. Aceasta aliniere este necesara deoarece pozitia si orientarea structurilor anatomice variaza intre imagini. Pentru analiza structurilor vasculare au fost luate in considerare si adnotarile RITE (Hu et al., 2013), utilizate in cercetari privind segmentarea si analiza vaselor retiniene.
 
 Pentru construirea hartii statistice sunt utilizate doar regiunile valide ale imaginilor. Astfel, probabilitatea este calculata tinand cont de numarul de observatii disponibile in fiecare pozitie, evitand influenta regiunilor din afara campului vizual. Au fost construite doua variante ale hartii: una directa, obtinuta prin agregarea mastilor, si una netezita, destinata reducerii efectelor variabilitatii anatomice si ale erorilor mici de aliniere.
 
@@ -294,7 +306,7 @@ Pentru construirea hartii statistice sunt utilizate doar regiunile valide ale im
 
 ### Setul de date OCT
 
-Pentru analiza structurilor stratificate ale retinei este utilizat setul de date OCT 2015_BOE_Chiu [17], care contine imagini OCT si adnotari manuale ale limitelor dintre straturile retiniene. In cadrul experimentelor sunt analizate in special structurile asociate stratului OPL. Pornind de la limitele anatomice adnotate, sunt construite masti care identifica regiunea de interes. 
+Pentru analiza structurilor stratificate ale retinei este utilizat setul de date OCT 2015_BOE_Chiu (Chiu et al., 2015), care contine imagini OCT si adnotari manuale ale limitelor dintre straturile retiniene. In cadrul experimentelor sunt analizate in special structurile asociate stratului OPL. Pornind de la limitele anatomice adnotate, sunt construite masti care identifica regiunea de interes. 
 
 Spre deosebire de imaginile de fund de ochi, imaginile OCT necesita o normalizare care sa tina cont de forma si curbura straturilor retiniene. In proiect au fost investigate atat aplatizarea imaginilor in raport cu o limita anatomica, cat si normalizarea bazata pe doua limite.
 
@@ -319,6 +331,12 @@ Pentru asigurarea unor comparatii corecte, imaginile sunt prelucrate printr-o se
 6. Aplicarea metodelor de filtrare si evaluarea rezultatelor pe datele de test
 
 Utilizarea unor imagini originale ca referinta permite calcularea unor indicatori cantitativi ai calitatii, precum PSNR si SSIM. In plus, mastile anatomice permit evaluarea separata a regiunilor de interes, pentru a observa daca reducerea zgomotului afecteaza structurile fine. Procedurile exacte de aliniere, construirea hartilor statistice si modelarea matematica a filtrarii adaptive sunt prezentate in subcapitolele urmatoare.
+
+Relevanta investigarii imaginilor CT este sustinuta
+de evolutia tehnologiilor de achizitie
+(Douek et al., 2023) si de cercetarile privind
+segmentarea anatomica prin combinarea mai multor
+strategii de procesare (Shi et al., 2016).
 
 ## 4.4. Alinierea si normalizarea anatomica a imaginilor
 
@@ -346,7 +364,7 @@ Totusi, transformarea nu garanteaza suprapunerea perfecta a tuturor straturilor 
 
 ## 4.5. Construirea hartilor statistice de probabilitate
 
-Dupa alinierea sau normalizarea imaginilor, mastile anatomice sunt utilizate pentru estimarea probabilitatii de aparitie a structurilor fine in fiecare pozitie spatiala. Principiul este asemanator celui utilizat in construirea atlaselor anatomice probabilistice [12], insa in aceasta cercetare rezultatul este folosit pentru ghidarea reducerii zgomotului.
+Dupa alinierea sau normalizarea imaginilor, mastile anatomice sunt utilizate pentru estimarea probabilitatii de aparitie a structurilor fine in fiecare pozitie spatiala. Principiul este asemanator celui utilizat in construirea atlaselor anatomice probabilistice (Van Leemput, 2009), insa in aceasta cercetare rezultatul este folosit pentru ghidarea reducerii zgomotului.
 
 Considerăm un set de $N$ imagini, fiecare având o mască anatomică binară $M_i(x,y)$, definită prin:
 
@@ -1024,67 +1042,47 @@ Metoda propusa poate fi imbunatatita si extinsa prin urmatoarele directii:
 
 Aceste directii pot contribui la cresterea robustetii metodei si la extinderea aplicabilitatii sale in domeniul procesarii imaginilor medicale.
 
+
 # Bibliografie
 
-[1] Tao, S., Rajendran, K., Zhou, W., Fletcher, J. G., McCollough, C. H., & Leng, S. (2020). "Noise
-reduction in CT image using prior knowledge aware iterative denoising." Physics in Medicine &
-Biology, 65, 225032.
+Chiu, S.J., Allingham, M.J., Mettu, P.S., Cousins, S.W., Izatt, J.A., Farsiu, S., 2015. Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema. Biomedical Optics Express 6, 1172–1194. https://doi.org/10.1364/BOE.6.001172
 
-[2] Tian, F., Li, Y., Wang, J., & Chen, W. (2021). "Blood Vessel Segmentation of Fundus Retinal
-Images Based on Improved Frangi and Mathematical Morphology." Computational and
-Mathematical Methods in Medicine, 2021, 4761517.
-
-[3] Fan, L., Zhang, F., Fan, H., & Zhang, C. (2019). "Brief review of image denoising techniques."
-Visual Computing for Industry, Biomedicine, and Art, 2, 7.
-
-[4] Douek, P. C., Boccalini, S., Oei, E. H. G., Cormode, D. P., Pourmorteza, A., Boussel, L., Si-Mohamed, S.
-A., & Budde, R. P. J. (2023). "Clinical Applications of Photon-counting CT: A Review of Pioneer Studies
-and a Glimpse into the Future." Radiology, 309(1), e222432.
-
-[5] Lew, K. L., Kew, C. Y., Sim, K. S., & Tan, S. C. (2024). "Adaptive Gaussian Wiener Filter for CT-Scan
-Images with Gaussian Noise Variance." Journal of Informatics and Web Engineering, 3(1), 169–181.
-
-[6] He, Y., Zheng, Y., Zhao, Y., Ren, Y., Lian, J., & Gee, J. (2017). "Retinal Image Denoising via
-Bilateral Filter with a Spatial Kernel of Optimally Oriented Line Spread Function." Computational
-and Mathematical Methods in Medicine, 2017.
-
-[7] Shi, Z., Ma, J., Zhao, M., Liu, Y., Feng, Y., Zhang, M., He, L., & Suzuki, K. (2016). "Many Is
-Better Than One: An Integration of Multiple Simple Strategies for Accurate Lung Segmentation in
-CT Images." BioMed Research International, 2016, 1480423.
-
-[8] Lepcha, D. C., Goyal, B., Dogra, A., Vaghela, K., Singh, A., Ravi Kumar, K. S., & Bavirisetti,
-D. P. (2025). "Low-dose computed tomography image denoising using pixel level non-local self-
-similarity prior with non-local means for healthcare informatics." Scientific Reports, 15, 25095.
-
-[9] Liu, H., Jin, X., Liu, L., & Jin, X. (2022). "Low-Dose CT Image Denoising Based on Improved
-DD-Net and Local Filtered Mechanism." Computational Intelligence and Neuroscience, 2022,
-2692301.
-
-[10] Li, Z., Shi, W., Xing, Q., Miao, Y., He, W., Yang, H., & Jiang, Z. (2021). "Low-Dose CT Image
-Denoising with Improving WGAN and Hybrid Loss Function." Computational and Mathematical
-Methods in Medicine, 2021, 2973108.
-
-[11] Moreno López, M., Frederick, J. M., & Ventura, J. (2021). "Evaluation of MRI Denoising
-Methods Using Unsupervised Learning." Frontiers in Artificial Intelligence, 4, 642731.
-
-[12] Van Leemput, K. (2009). "Encoding Probabilistic Brain Atlases Using Bayesian Inference."
-IEEE Transactions on Medical Imaging, 28(6), 822–837.
-
-[13] Lepcha, D. C., Dogra, A., Goyal, B., Goyal, V., Kukreja, V., & Bavirisetti, D. P. (2023). "A
-constructive non-local means algorithm for low-dose computed tomography denoising with
-morphological residual processing." PLOS ONE, 18(9), e0291911.
-
-[14] He, Y., Zeng, L., Chen, W., Gong, C., & Shen, Z. (2023). "Bilateral Weighted Relative Total
-Variation for Low-Dose CT Reconstruction." Journal of Digital Imaging, 36, 458–467.
-
-[15] Yeoh, H., Hong, S. H., Ahn, C., Choi, J.-Y., Chae, H.-D., Yoo, H. J., & Kim, J. H. (2021).
-"Deep Learning Algorithm for Simultaneous Noise Reduction and Edge Sharpening in Low-Dose
-CT Images: A Pilot Study Using Lumbar Spine CT." Korean Journal of Radiology, 22(11), 1850–1857.
-
-[16] Staal, J., Abràmoff, M. D., Niemeijer, M., Viergever, M. A., & van Ginneken, B. (2004). Ridge-based vessel segmentation in color images of the retina. IEEE Transactions on Medical Imaging, 23(4), 501–509.
-Dataset: https://drive.grand-challenge.org/
-
-[17] Chiu, S. J., Allingham, M. J., Mettu, P. S., Cousins, S. W., Izatt, J. A., & Farsiu, S. (2015). Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema. Biomedical Optics Express, 6(4), 1172–1194.
 Dataset: https://people.duke.edu/~sf59/Chiu_BOE_2015_dataset.htm
 
-[18] Hu, Q., Abràmoff, M. D., & Garvin, M. K. (2015). Automated separation of binary overlapping trees in low-contrast color retinal images. Medical Image Analysis, 21(1), 1–13.
+Douek, P.C., Boccalini, S., Oei, E.H.G., Cormode, D.P., Pourmorteza, A., Boussel, L., Si-Mohamed, S.A., Budde, R.P.J., 2023. Clinical applications of photon-counting CT: A review of pioneer studies and a glimpse into the future. Radiology 309, e222432. https://doi.org/10.1148/radiol.222432
+
+Fan, L., Zhang, F., Fan, H., Zhang, C., 2019. Brief review of image denoising techniques. Visual Computing for Industry, Biomedicine, and Art 2, 7. https://doi.org/10.1186/s42492-019-0016-7
+
+He, Y., Zheng, Y., Zhao, Y., Ren, Y., Lian, J., Gee, J., 2017. Retinal image denoising via bilateral filter with a spatial kernel of optimally oriented line spread function. Computational and Mathematical Methods in Medicine 2017, 1769834. https://doi.org/10.1155/2017/1769834
+
+He, Y., Zeng, L., Chen, W., Gong, C., Shen, Z., 2023. Bilateral weighted relative total variation for low-dose CT reconstruction. Journal of Digital Imaging 36, 458–467. https://doi.org/10.1007/s10278-022-00720-w
+
+Hu, Q., Abràmoff, M.D., Garvin, M.K., 2013. Automated separation of binary overlapping trees in low-contrast color retinal images. Medical Image Computing and Computer-Assisted Intervention – MICCAI 2013, 436–443. https://doi.org/10.1007/978-3-642-40763-5_54
+
+Dataset: https://eye.medicine.uiowa.edu/rite-dataset
+
+Lepcha, D.C., Dogra, A., Goyal, B., Goyal, V., Kukreja, V., Bavirisetti, D.P., 2023. A constructive non-local means algorithm for low-dose computed tomography denoising with morphological residual processing. PLOS ONE 18, e0291911. https://doi.org/10.1371/journal.pone.0291911
+
+Lepcha, D.C., Goyal, B., Dogra, A., Vaghela, K., Singh, A., Ravi Kumar, K.S., Bavirisetti, D.P., 2025. Low-dose computed tomography image denoising using pixel level non-local self-similarity prior with non-local means for healthcare informatics. Scientific Reports 15, 25095. https://doi.org/10.1038/s41598-025-10139-2
+
+Lew, K.L., Kew, C.Y., Sim, K.S., Tan, S.C., 2024. Adaptive Gaussian Wiener filter for CT-scan images with Gaussian noise variance. Journal of Informatics and Web Engineering 3, 169–181. https://doi.org/10.33093/jiwe.2024.3.1.11
+
+Li, Z., Shi, W., Xing, Q., Miao, Y., He, W., Yang, H., Jiang, Z., 2021. Low-dose CT image denoising with improving WGAN and hybrid loss function. Computational and Mathematical Methods in Medicine 2021, 2973108. https://doi.org/10.1155/2021/2973108
+
+Liu, H., Jin, X., Liu, L., Jin, X., 2022. Low-dose CT image denoising based on improved DD-Net and local filtered mechanism. Computational Intelligence and Neuroscience 2022, 2692301. https://doi.org/10.1155/2022/2692301
+
+Moreno López, M., Frederick, J.M., Ventura, J., 2021. Evaluation of MRI denoising methods using unsupervised learning. Frontiers in Artificial Intelligence 4, 642731. https://doi.org/10.3389/frai.2021.642731
+
+Shi, Z., Ma, J., Zhao, M., Liu, Y., Feng, Y., Zhang, M., He, L., Suzuki, K., 2016. Many is better than one: An integration of multiple simple strategies for accurate lung segmentation in CT images. BioMed Research International 2016, 1480423. https://doi.org/10.1155/2016/1480423
+
+Staal, J., Abràmoff, M.D., Niemeijer, M., Viergever, M.A., van Ginneken, B., 2004. Ridge-based vessel segmentation in color images of the retina. IEEE Transactions on Medical Imaging 23, 501–509. https://doi.org/10.1109/TMI.2004.825627
+
+Dataset: https://drive.grand-challenge.org/
+
+Tao, S., Rajendran, K., Zhou, W., Fletcher, J.G., McCollough, C.H., Leng, S., 2020. Noise reduction in CT image using prior knowledge aware iterative denoising. Physics in Medicine & Biology 65, 225032. https://doi.org/10.1088/1361-6560/abc231
+
+Tian, F., Li, Y., Wang, J., Chen, W., 2021. Blood vessel segmentation of fundus retinal images based on improved Frangi and mathematical morphology. Computational and Mathematical Methods in Medicine 2021, 4761517. https://doi.org/10.1155/2021/4761517
+
+Van Leemput, K., 2009. Encoding probabilistic brain atlases using Bayesian inference. IEEE Transactions on Medical Imaging 28, 822–837. https://doi.org/10.1109/TMI.2008.2010434
+
+Yeoh, H., Hong, S.H., Ahn, C., Choi, J.Y., Chae, H.D., Yoo, H.J., Kim, J.H., 2021. Deep learning algorithm for simultaneous noise reduction and edge sharpening in low-dose CT images: A pilot study using lumbar spine CT. Korean Journal of Radiology 22, 1850–1857. https://doi.org/10.3348/kjr.2021.0140
