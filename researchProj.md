@@ -1,6 +1,6 @@
 ## Abstract
 
-Aceasta lucrare propune o metoda adaptiva de reducere a zgomotului din imaginile medicale, avand ca obiectiv conservarea structurilor anatomice fine. Metoda utilizeaza o harta statistica de probabilitate anatomica pentru a ajusta spatial intensitatea filtrarii Gaussian, fara utilizarea retelelor neuronale.
+Aceasta lucrare propune o metoda adaptiva de reducere a zgomotului din imaginile medicale, avand ca obiectiv conservarea structurilor anatomice fine. Metoda utilizeaza o harta statistica de probabilitate anatomica pentru a ajusta spatial intensitatea filtrarii Gaussiene, fara utilizarea retelelor neuronale.
 
 Evaluarea experimentala a fost realizata pe seturile de date Duke OCT si DRIVE, utilizand si adnotarile RITE, urmarind conservarea stratului retinian OPL si a vaselor de sange retiniene. Rezultatele indica imbunatatiri moderate fata de metodele de referinta, sustinand potentialul integrarii informatiei anatomice probabilistice in procesul de reducere adaptiva a zgomotului.
 
@@ -62,15 +62,15 @@ Obiectivele specifice sunt:
 
 Ipoteza cercetarii este ca integrarea informatiei anatomice probabilistice in procesul de filtrare poate imbunatati conservarea structurilor fine, mentinand in acelasi timp o reducere eficienta a zgomotului.
 
-### 1.3. Intrebari de cercetare
+## 1.3. Intrebari de cercetare
 
 Cercetarea urmareste sa raspunda la urmatoarele intrebari:
 
--  Poate utilizarea unei harti statistice de probabilitate anatomica sa imbunatateasca conservarea structurilor fine comparativ cu metodele clasice de filtrare?
--  In ce masura informatia anatomica probabilistica contribuie la imbunatatirea rezultatelor fata de adaptarea filtrarii exclusiv la nivelul zgomotului?
--  Poate fi aplicata metoda propusa pentru conservarea unor structuri anatomice diferite, in cadrul mai multor tipuri de imagini medicale?
+- Poate utilizarea unei harti statistice de probabilitate anatomica sa imbunatateasca conservarea structurilor fine comparativ cu metodele clasice de filtrare?
+- In ce masura informatia anatomica probabilistica contribuie la imbunatatirea rezultatelor fata de adaptarea filtrarii exclusiv la nivelul zgomotului?
+- Poate fi aplicata metoda propusa pentru conservarea unor structuri anatomice diferite, in cadrul mai multor tipuri de imagini medicale?
 
-### 1.4. Structura lucrarii
+## 1.4. Structura lucrarii
 
 Capitolul 2 prezinta fundamentele teoretice, iar capitolul 3 analizeaza cercetarile existente in domeniu. Capitolul 4 descrie metoda propusa si modelul matematic al acesteia. Capitolul 5 prezinta implementarea, experimentele si analiza rezultatelor, iar capitolul 6 sintetizeaza concluziile si directiile viitoare de cercetare.
 
@@ -91,7 +91,7 @@ In cadrul cercetarii este utilizat zgomot Gaussian aditiv, caracterizat prin dis
 
 $$N(x,y) \sim \mathcal{N}(0,\sigma_n^2)$$
 
-unde $\sigma_n$ reprezinta deviatia standard a zgomotului. Alegerea acestui model permite controlarea nivelului de degradare si realizarea unor experimente reproductibile.
+unde $\sigma_n$ reprezinta abaterea standard a zgomotului. Alegerea acestui model permite controlarea nivelului de degradare si realizarea unor experimente reproductibile.
 
 ## 2.2. Metode clasice de reducere a zgomotului
 
@@ -156,28 +156,27 @@ Conservarea structurilor fine trebuie evaluata separat de calitatea globala a im
 
 Reducerea zgomotului reprezinta o etapa importanta in prelucrarea imaginilor medicale, deoarece calitatea acestora influenteaza atat interpretarea vizuala, cat si rezultatele algoritmilor de analiza automata. Una dintre principalele dificultati este eliminarea zgomotului fara pierderea informatiilor anatomice relevante, in special a structurilor de dimensiuni reduse, precum vase de sange subtiri sau limitele dintre straturile retiniene.
 
-In literatura de specialitate au fost propuse numeroase metode de reducere a zgomotului, de la filtre spatiale clasice pana la tehnici adaptive si metode bazate pe invatare automata. Aceste abordari urmaresc imbunatatirea calitatii imaginilor, insa nu toate tin cont in mod explicit de localizarea structurilor anatomice care trebuie conservate. Fan si alti colaboratori (Fan et al., 2019) prezinta o analiza a acestor principale tehnici de reducere a zgomotului, evidentiind diferentele dintre metodele traditionale si cele bazate pe invatare.
+In literatura de specialitate au fost propuse numeroase metode de reducere a zgomotului, de la filtre spatiale clasice pana la tehnici adaptive si metode bazate pe invatare automata. Aceste abordari urmaresc imbunatatirea calitatii imaginilor, insa nu toate tin cont in mod explicit de localizarea structurilor anatomice care trebuie conservate. Fan et al. (2019) prezinta o analiza a acestor principale tehnici de reducere a zgomotului, evidentiind diferentele dintre metodele traditionale si cele bazate pe invatare.
 
 ## 3.1. Metode existente de reducere a zgomotului in imagistica medicala
 
 Una dintre cele mai simple metode de reducere a zgomotului este filtrarea Gaussiana, care inlocuieste valoarea fiecarui pixel cu o medie ponderata a valorilor vecine. Metoda este eficienta in diminuarea zgomotului de frecventa inalta si are un cost computational relativ mic. Principalul dezavantaj este estomparea contururilor si a detaliilor fine, deoarece filtrarea este aplicata fara a diferentia intre zgomot si structuri anatomice.
 
-Pentru a elimina problema mentionata anterior, avem filtrarea bilaterala, care utilizeaza atat distanta spatiala dintre pixeli, cat si diferenta dintre intensitatile acestora. Astfel, pixelii cu intensitati foarte diferite au o influenta mai mica asupra rezultatului, ceea ce permite conservarea mai buna a contururilor. Spre exemplu, metoda de reducere a zgomotului in imagini retiniene, propusa de He et al., 2017, este bazata pe un filtru bilateral cu un nucleu spatial orientat optim. 
+Pentru a limita aceasta problema, poate fi utilizata filtrarea bilaterala, care utilizeaza atat distanta spatiala dintre pixeli, cat si diferenta dintre intensitatile acestora. Astfel, pixelii cu intensitati foarte diferite au o influenta mai mica asupra rezultatului, ceea ce permite conservarea mai buna a contururilor. Spre exemplu, metoda de reducere a zgomotului in imagini retiniene, propusa de He et al. (2017), este bazata pe un filtru bilateral cu un nucleu spatial orientat optim.
 Principiul conservarii contururilor este utilizat si in
 metodele de reconstructie CT bazate pe Bilateral Weighted
 Relative Total Variation (He et al., 2023).
 
-O alta abordare importanta esre Non-Local Means (NLM). Spre deosebire de metodele care folosesc doar vecinatatea imediata a unui pixel, NLM cauta regiuni similare in imagine atunci cand elimina zgomotul. Spre exemplu, au fost propuse variante pentru imagini CT cu doza redusa, care combina NLM cu procesarea morfologica a reziduurilor (Lepcha et al., 2023). 
+O alta abordare importanta este Non-Local Means (NLM). Spre deosebire de metodele care folosesc doar vecinatatea imediata a unui pixel, NLM cauta regiuni similare in imagine atunci cand elimina zgomotul. Spre exemplu, au fost propuse variante pentru imagini CT cu doza redusa, care combina NLM cu procesarea morfologica a reziduurilor (Lepcha et al., 2023).
 
-NLM a fost adaptat pentru imagini medicale RMN tridimensionale, propunand o implementare optimizata pe blocuri. Aceasta reduce timpul de procesare si permite aplicarea metodei asupra volumelor medicale, pastrand avantajele filtrarii bazate pe similaritatea regiunilor.
 Au fost investigate si variante NLM care integreaza
 informatii suplimentare despre similaritatea pixelilor,
 in scopul reducerii zgomotului din imaginile CT
 (Lepcha et al., 2025).
 
-Au fost dezvoltate si metode care adapteaza filtrarea in functie de caracteristile zgomotului, cum ar fi filtrul Gaussian-Wiener adaptiv propus de Lew et al., 2024. Acesta e dedicat imaginilor CT afectate de zgomot Gaussian. Este o directie relevanta, deoarece arata ca intensitatea filtrarii poate fi ajustata in functie de proprietatile imaginii, in loc sa fie aplicata uniform.
+Au fost dezvoltate si metode care adapteaza filtrarea in functie de caracteristile zgomotului, cum ar fi filtrul Gaussian-Wiener adaptiv propus de Lew et al. (2024). Acesta este dedicat imaginilor CT afectate de zgomot Gaussian. Este o directie relevanta, deoarece arata ca intensitatea filtrarii poate fi ajustata in functie de proprietatile imaginii, in loc sa fie aplicata uniform.
 
-Mai recent, au fost dezvoltate metode bazate pe retele neuronale, capabile sa invete caracteristicile zgomotului si a imaginilor. Un exemplu este metoda propusa de Liu et al., 2022, care se bazeaza pe o versiune imbunatatita a retelei DD-Net, combinata cu un mecanism de filtrare locala. Avem si alte abordari similare, care urmaresc reducerea zgomotului si accentuarea contururilor in imagini CT ale coloanei lombare simultan (Yeoh et al., 2021).
+Mai recent, au fost dezvoltate metode bazate pe retele neuronale, capabile sa invete caracteristicile zgomotului si ale imaginilor. Un exemplu este metoda propusa de Liu et al. (2022), care se bazeaza pe o versiune imbunatatita a retelei DD-Net, combinata cu un mecanism de filtrare locala. Exista si alte abordari similare, care urmaresc reducerea zgomotului si accentuarea contururilor in imagini CT ale coloanei lombare simultan (Yeoh et al., 2021).
 Alte abordari utilizeaza retele generative adversariale
 si functii de pierdere hibride pentru reducerea zgomotului
 (Li et al., 2021), precum si metode de invatare
@@ -186,49 +185,53 @@ nesupervizata pentru imagini RMN
 
 Cu toate acestea, metodele bazate pe invatare automata necesita un proces de antrenare si pot avea performante diferite in functie de caracteristicile datelor utilizate. Din acest motiv, metodele clasice si adaptive raman relevante.
 
-In cadrul cercetarii noastre, filtrele Gaussian, Bilateral si Non-Local Means sunt folosite ca metode de referinta pentru evaluarea abordarii propuse. In figura de mai jos se poate observa o comparatie a filtrelor mentionate aplicate pe o imagine pe care a fost adaugat zgomot sintetic:
+In etapa exploratorie a cercetarii, filtrele Gaussian, Bilateral si Non-Local Means sunt folosite pentru comparatii vizuale.
 
-![Figura Metode](mdPics/classicFilters.png)
+Figura 3.1 prezinta o comparatie vizuala a filtrelor clasice pe o imagine afectata de zgomot sintetic.
 
-*Filtre clasice.*
+![Figura 3.1](mdPics/classicFilters.png)
+
+*Figura 3.1. Comparatie vizuala a filtrelor clasice pe o imagine afectata de zgomot sintetic.*
 
 ## 3.2. Utilizarea informatiilor anatomice si a hartilor de probabilitate
 
 O parte relevanta a cercetarii noastre este utilizarea informatiilor anatomice pentru a imbunatati procesarea imaginilor medicale. Exista metode iterative de reducere a zgomotului in imagini CT (Tao et al., 2020) care utilizeaza cunostinte anterioare despre imagine. Este sustinuta ideea ca informatiile suplimentare pot contribui la imbunatatirea procesului de denoising.
 
-In cazul imaginilor retiniene, identificarea vaselor sanguine reprezinta o problema importanta, deoarece acestea pot avea dimensiuni reduse si un contrast scazut fata de tesuturile inconjuratoare. Tian impreuna cu alti colaboratori (Tian et al., 2021) au propus o metoda de segmentare a vaselor retiniene care combina o varianta imbunatatita a filtrului Frangi cu operatii de morfologie matematica. Desi obiectivul principal este segmentarea, lucrarea evidentiaza importanta identificarii structurilor vasculare fine.
+In cazul imaginilor retiniene, identificarea vaselor sanguine reprezinta o problema importanta, deoarece acestea pot avea dimensiuni reduse si un contrast scazut fata de tesuturile inconjuratoare. Tian et al. (2021) au propus o metoda de segmentare a vaselor retiniene care combina o varianta imbunatatita a filtrului Frangi cu operatii de morfologie matematica. Desi obiectivul principal este segmentarea, lucrarea evidentiaza importanta identificarii structurilor vasculare fine.
 
 O alta abordare este utilizarea atlaselor anatomice probabilistice. A fost studiata construirea atlaselor cerebrale pornind de la imagini etichetate manual (Van Leemput, 2009), utilizandu-se inferenta Bayesiana. Este de remarcat ca este necesara alinierea imaginilor pentru estimarea corecta a distributiei spatiale a structurilor anatomice cerebrale.
 
-Aceasta idee este destul de apropiata de principiul utilizat in cercetarea noastra. Pornind de la mai multe imagini medicale si masti anatomice corespunzatoare, se poate estima frecventa de aparitie a unei structuri in fiecare pozitie a unui sistem de referinta comun. Spre deosebire de o masca binara, o harta de probabilitate permite reprezentarea graduala a prezentei unei structuri anatomice. Regiunile cu probabilitate ridicata pot indica zone in care este necesara o atentie sporita pentru conservarea detaliilor.
+Aceasta idee este apropiata de principiul utilizat in cercetarea noastra. Pornind de la mai multe imagini medicale si masti anatomice corespunzatoare, se poate estima frecventa de aparitie a unei structuri in fiecare pozitie a unui sistem de referinta comun. Spre deosebire de o masca binara, o harta de probabilitate permite reprezentarea graduala a prezentei unei structuri anatomice. Regiunile cu probabilitate ridicata pot indica zone in care este necesara o atentie sporita pentru conservarea detaliilor.
 
-Totusi, exista o diferenta importanta inre utilizarea atlaselor pentru segmentare si utilizarea lor pentru reducerea zgomotului. In cercetarea noastra, harta probabilistica este folosita pentru a controla intensitatea filtrarii aplicate in acea regiune.
+Totusi, exista o diferenta importanta intre utilizarea atlaselor pentru segmentare si utilizarea lor pentru reducerea zgomotului. In cercetarea noastra, harta probabilistica este folosita pentru a controla intensitatea filtrarii aplicate in acea regiune.
 
 ## 3.3. Comparatia cu abordarea propusa si limitarile metodelor existente
 
 Metodele prezentate in literatura urmaresc reducerea zgomotului prin strategii diferite. Filtrele clasice folosesc proprietatile locale ale imaginii, metodele bazate pe NLM exploateaza similaritati intre regiuni, iar metodele bazate pe deep learning incearca sa invete relatia dintre imaginile zgomotoase si cele de calitate superioara. In continuare, insa, conservarea structurilor anatomice fine ramane o provocare, in special atunci cand acestea au un contrast redus sau dimensiuni apropiate de nivelul detaliilor afectate de zgomot.
 
-Lucrarea lui Liu si a altor colaboratori (Liu et al., 2022) este relevanta in comparatia cu abordarea noastra, deoarece urmareste explicit restaurarea structurilor subtiri. Diferenta principala consta in mecanismele utilizate: autorii folosesc o retea neuronala si un mecanism de filtrare locala in timpul antrenarii, in timp ce metoda noastra utilizeaza o harta statistica a structurilor anatomice pentru a controla direct intensitatea filtrarii, fara antrenarea unei retele neuronale. Cercetarea noastra exploreaza o forma specifica de informatie anterioara: probabilitatea spatiala de aparitie a structurilor anatomice fine.
+Lucrarea lui Liu et al. (2022) este relevanta in comparatia cu abordarea noastra, deoarece urmareste explicit restaurarea structurilor subtiri. Diferenta principala consta in mecanismele utilizate: autorii folosesc o retea neuronala si un mecanism de filtrare locala in timpul antrenarii, in timp ce metoda noastra utilizeaza o harta statistica a structurilor anatomice pentru a controla direct intensitatea filtrarii, fara antrenarea unei retele neuronale. Cercetarea noastra exploreaza o forma specifica de informatie anterioara: probabilitatea spatiala de aparitie a structurilor anatomice fine.
 
-Comparatia conceptuala dintre metode este prezentata in tabelul urmator:
+Tabelul 3.1 prezinta o comparatie conceptuala intre metodele existente si abordarea propusa.
 
-| Metoda | Principiul utilizat                                    | Diferenta fata de abordarea propusa |
-| --- |--------------------------------------------------------| --- |
-| Filtrare bilaterala adaptata (He et al., 2017) | Filtrare orientata in functie de caracteristicile locale | Nu utilizeaza o harta statistica obtinuta din adnotari anatomice multiple|
-| NLM cu procesare morfologica (Lepcha et al., 2023) | Similaritate non-locala si prelucrarea reziduurilor    | Nu controleaza filtrarea prin probabilitati anatomice spatiale|
-| Gaussian-Wiener adaptiv (Lew et al., 2024) | Adaptarea filtrarii la caracteristicile zgomotului     | Adaptarea nu este ghidata de frecventa aparitiei structurilor anatomice|
-| Prior knowledge aware denoising (Tao et al., 2020) | Utilizarea cunostintelor anterioare in filtrarea iterativa| Utilizeaza o alta forma de informatie anterioara|
-| Improved DD-Net (Liu et al., 2022) | Reteaua neuronala si mecanism de filtrare locala| Necesita antrenare; metoda noastra foloseste filtrare ghidata de o harta statistica|
-| Atlase probabilistice (Van Leemput, 2009) | Modelarea distributiei spatiale a structurilor anatomice| Sunt utilizate pentru modelare anatomica, nu direct pentru controlul filtrarii|
-| Metoda propusa | Filtrare adaptiva ghidata de probabilitati anatomice| Combina harti statistice cu filtre conventionale, fara retele neuronale|
+*Tabelul 3.1. Comparatie conceptuala intre metodele existente si abordarea propusa.*
 
-Abordarea propusa in aceasta cercetare urmareste sa combine avantajele filtrelor conventionale cu informatiile obtinute din adnotarile anatomice. In regiunile in care probabilitatea de aparitie a unei structuri fine este ridicata, filtrarea este redusa pentru a limita estomparea. In celelalte regiuni poate fi aplicata o filtrare mai puternica, care sa elimine zgomotul. Scopul principal este obtinerea unei conservari mai bune a structurilor anatomice fine, fara deteriorarea semnificative a calitatii globale a imaginii. Aceasta reprezinta ipoteza care sta la baza experimentelor prezentate in capitolele urmatoare.
+| Metoda | Principiul utilizat | Diferenta fata de abordarea propusa |
+| --- | --- | --- |
+| Filtrare bilaterala adaptata (He et al., 2017) | Filtrare orientata in functie de caracteristicile locale | Nu utilizeaza o harta statistica obtinuta din adnotari anatomice multiple |
+| NLM cu procesare morfologica (Lepcha et al., 2023) | Similaritate non-locala si prelucrarea reziduurilor | Nu controleaza filtrarea prin probabilitati anatomice spatiale |
+| Gaussian-Wiener adaptiv (Lew et al., 2024) | Adaptarea filtrarii la caracteristicile zgomotului | Adaptarea nu este ghidata de frecventa aparitiei structurilor anatomice |
+| Prior knowledge aware denoising (Tao et al., 2020) | Utilizarea cunostintelor anterioare in filtrarea iterativa | Utilizeaza o alta forma de informatie anterioara |
+| Improved DD-Net (Liu et al., 2022) | Reteaua neuronala si mecanism de filtrare locala | Necesita antrenare; metoda noastra foloseste filtrare ghidata de o harta statistica |
+| Atlase probabilistice (Van Leemput, 2009) | Modelarea distributiei spatiale a structurilor anatomice | Sunt utilizate pentru modelare anatomica, nu direct pentru controlul filtrarii |
+| Metoda propusa | Filtrare adaptiva ghidata de probabilitati anatomice | Combina harti statistice cu filtre conventionale, fara retele neuronale |
 
-Pentru evaluarea eficientei, sunt utilizate metrici globale (PSNR si SSIM) si metrici specifice structurilor anatomice. In experimentele pe imaginile retiniene sunt analizate separat vasele sanguine subtiri si groase, iar pentru imaginile OCT este evaluata conservarea regiunilor corespunzatoare straturilor retiniene. Comparatiile cu filtrarea Gaussiana, bilaterala si NLM permit evaluarea comportamentului metodei in raport cu abordari clasice. 
+Abordarea propusa in aceasta cercetare urmareste sa combine avantajele filtrelor conventionale cu informatiile obtinute din adnotarile anatomice. In regiunile in care probabilitatea de aparitie a unei structuri fine este ridicata, filtrarea este redusa pentru a limita estomparea. In celelalte regiuni poate fi aplicata o filtrare mai puternica, care sa elimine zgomotul. Scopul principal este obtinerea unei conservari mai bune a structurilor anatomice fine, fara deteriorarea semnificativa a calitatii globale a imaginii. Aceasta reprezinta ipoteza care sta la baza experimentelor prezentate in capitolele urmatoare.
+
+Pentru evaluarea eficientei, sunt utilizate metrici globale (PSNR si SSIM) si metrici specifice structurilor anatomice. In experimentele pe imaginile retiniene sunt analizate separat vasele sanguine subtiri si groase, iar pentru imaginile OCT este evaluata conservarea regiunilor corespunzatoare straturilor retiniene. Comparatiile exploratorii includ filtrarea Gaussiana, bilaterala si NLM; evaluarea cantitativa finala prezentata in capitolul 5 utilizeaza filtrele Gaussiene si variantele de control.
 
 # 4. Metoda propusa (modelarea partii experimentale)
 
-Metoda propusa in aceasta cercetare urmareste reducerea zgomotului din imaginile medicale, acordans o atentie speciala conservarii structurilor anatomice fine. Abordarea porneste de la observatia ca aplicarea uniforma a unui filtru asupra intregii imagini poate elimina zgomotul, dar poate afecta si detalii importante, precum vase de sange subtiri sau limitele dintre straturile retiniene.
+Metoda propusa in aceasta cercetare urmareste reducerea zgomotului din imaginile medicale, acordand o atentie speciala conservarii structurilor anatomice fine. Abordarea porneste de la observatia ca aplicarea uniforma a unui filtru asupra intregii imagini poate elimina zgomotul, dar poate afecta si detalii importante, precum vase de sange subtiri sau limitele dintre straturile retiniene.
 
 Pentru a limita acest efect, propunem utilizarea unor harti statistice de probabilitate, construite din adnotari anatomice disponibile pentru mai multe imagini. Aceste harti sunt folosite pentru adaptarea spatiala a filtrarii, astfel incat regiunile in care este mai probabila prezenta unor structuri fine sa beneficieze de o filtrare mai slaba.
 
@@ -236,16 +239,22 @@ Metoda nu necesita antrenarea unei retele neuronale. Ea combina tehnici conventi
 
 ## 4.1. Definirea problemei si ipoteza de cercetare
 
-O imagine medicala afectata de zgomot poate fi descrisa prin urmatorul model: $$I_n(x,y)=I(x,y)+N(x,y)$$, unde:
-* $I(x,y)$ reprezinta imaginea originala
-* $N(x,y)$ reprezinta zgomotul adaugat
-* $I_n(x,y)$ reprezinta imaginea afectata de zgomot
+O imagine medicala afectata de zgomot poate fi descrisa prin urmatorul model:
+
+$$I_n(x,y)=I(x,y)+N(x,y)$$
+
+unde:
+
+- $I(x,y)$ reprezinta imaginea originala
+- $N(x,y)$ reprezinta zgomotul adaugat
+- $I_n(x,y)$ reprezinta imaginea afectata de zgomot
 
 In experimentele realizate este utilizat zgomot Gaussian sintetic, generat controlat. Acest model permite evaluarea metodelor de filtrare in conditii reproductibile, deoarece imaginea originala este cunoscuta si poate fi utilizata drept referinta.
 
 Problema principala este ca reducerea zgomotului presupune de regula eliminarea variatiilor locale ale intensitatii. Totusi, unele dintre aceste variatii corespund unor structuri anatomice reale, nu zgomotului. Prin urmare, o filtrare prea puternica poate produce estomparea sau chiar disparitia unor detalii fine.
 
 Ipoteza cercetarii este ca utilizarea unei harti statistice de probabilitate a structurilor anatomice fine pentru controlul spatial al filtrarii poate imbunatati conservarea acestor structuri, comparativ cu aplicarea uniforma a filtrarii, mentinand in acelasi timp o reducere eficienta a zgomotului. Pentru verificarea acestei ipoteze sunt urmarite 3 obiective:
+
 1. Construirea unor harti statistice de probabilitate din imagini medicale si adnotari anatomice.
 2. Utilizarea acestor harti pentru adaptarea intensitatii filtrarii in functie de regiunea analizata.
 3. Evaluarea calitatii imaginilor rezultate, atat la nivel global, cat si separat pentru structurile anatomice de interes.
@@ -256,31 +265,20 @@ Abordarea este inspirata de utilizarea informatiilor anterioare in procesarea im
 
 Metoda este organizata in doua etape principale: construirea hartii statistice de probabilitate si utilizarea acesteia pentru reducerea adaptiva a zgomotului.
 
-In prima etapa sunt folosite imagini medicale insotite de adnotari. Imaginile sunt pregatite si aliniate intr-un sistem de referinta comun, pentru ca aceeasi pozitie spatiala sa corespunda unor regiuni anatomice comparabile. Ulterior, mastile anatomice sunt agregate pentru a estima probabilitatea de aparitie a structurii de interes in fiecare pozitie. Rezultatul este o varta cu valori cuprinse intre 0 si 1, unde valorile mai mari indica o frecventa mai ridicata a prezentei structurii respective in datele utilizate.
+In prima etapa sunt folosite imagini medicale insotite de adnotari. Imaginile sunt pregatite si aliniate intr-un sistem de referinta comun, pentru ca aceeasi pozitie spatiala sa corespunda unor regiuni anatomice comparabile. Ulterior, mastile anatomice sunt agregate pentru a estima probabilitatea de aparitie a structurii de interes in fiecare pozitie. Rezultatul este o harta cu valori cuprinse intre 0 si 1, unde valorile mai mari indica o frecventa mai ridicata a prezentei structurii respective in datele utilizate.
 
 In a doua etapa, o imagine afectata de zgomot este procesata prin doua variante de filtrare:
+
 - filtrare slaba, care conserva mai bine detaliile, dar elimina o cantitate mai mica de zgomot
 - filtrare puternica, care reduce mai mult zgomotul, dar poate duce la pierderea structurilor fine de interes
 
-Rezultatele celor doua filtre sunt combinate in functie de harta probabilistica. In regiunile cu probabilitate ridicata este acordata o pondere mai mare filtrarii slabe, iar in regiunile cu probabilitate redusa este favorizata filtrarea puternica. Fluxul general al metodei este ilustrat in figura de mai jos:
+Rezultatele celor doua filtre sunt combinate in functie de harta probabilistica. In regiunile cu probabilitate ridicata este acordata o pondere mai mare filtrarii slabe, iar in regiunile cu probabilitate redusa este favorizata filtrarea puternica.
 
-```text[Imagini medicale si adnotari] 
-       │
-       ▼
-[Aliniere si normalizare anatomica]
-       │
-       ▼
-[Construirea hartii de probabilitate] ───┐
-                                         │
-[Imagine de test]                        │
-       │                                 │
-       ▼                                 ▼
-[Adaugarea zgomotului sintetic] ──► [Combinare adaptiva] ──► [Imagine filtrata]
-       │              │                  ▲                          │
-       ▼              ▼                  │                          ▼
-[Filtrare slaba]  [Filtrare puternica] ──┘               [Evaluarea calitatii si 
-                                                          a structurilor fine]
-```
+![Fluxul general al metodei propuse](mdPics/figura2.png)
+
+*Figura 4.1. Fluxul general al metodei propuse.*
+
+*Figura 4.1. Fluxul general al metodei propuse.*
 
 Pentru experimentele realizate, filtrarea adaptiva utilizeaza in principal variante de filtrare Gaussiana cu intensitati diferite. Combinarea rezultatelor este realizata la nivel de pixel, pe baza valorilor hartii probabilistice.
 
@@ -300,29 +298,40 @@ In cadrul proiectului sunt utilizate cele 20 de imagini de antrenare pentru cons
 
 Pentru construirea hartii statistice sunt utilizate doar regiunile valide ale imaginilor. Astfel, probabilitatea este calculata tinand cont de numarul de observatii disponibile in fiecare pozitie, evitand influenta regiunilor din afara campului vizual. Au fost construite doua variante ale hartii: una directa, obtinuta prin agregarea mastilor, si una netezita, destinata reducerii efectelor variabilitatii anatomice si ale erorilor mici de aliniere.
 
-![Figura DRIVE](mdPics/sampleDRIVE.png)
+Figura 4.2 prezinta un exemplu de imagine din setul de date DRIVE.
 
-*Sample din setul de date DRIVE.*
+![Figura 4.2](mdPics/sampleDRIVE.png)
+
+*Figura 4.2. Exemplu de imagine din setul de date DRIVE.*
 
 ### Setul de date OCT
 
-Pentru analiza structurilor stratificate ale retinei este utilizat setul de date OCT 2015_BOE_Chiu (Chiu et al., 2015), care contine imagini OCT si adnotari manuale ale limitelor dintre straturile retiniene. In cadrul experimentelor sunt analizate in special structurile asociate stratului OPL. Pornind de la limitele anatomice adnotate, sunt construite masti care identifica regiunea de interes. 
+Pentru analiza structurilor stratificate ale retinei este utilizat setul de date OCT 2015_BOE_Chiu (Chiu et al., 2015), care contine imagini OCT si adnotari manuale ale limitelor dintre straturile retiniene. In cadrul experimentelor sunt analizate in special structurile asociate stratului OPL. Pornind de la limitele anatomice adnotate, sunt construite masti care identifica regiunea de interes.
 
 Spre deosebire de imaginile de fund de ochi, imaginile OCT necesita o normalizare care sa tina cont de forma si curbura straturilor retiniene. In proiect au fost investigate atat aplatizarea imaginilor in raport cu o limita anatomica, cat si normalizarea bazata pe doua limite.
 
-Pentru construirea hartilor probabilistice OCT sunt utilizati subiectii 1-8, iar subiectii 9-10 sunt rezervati evaluarii. Aceasta separare permite testarea metodei pe subiecti care nu au contribuit la construirea hartii. Harta probabilistica obtinuta pentru regiunea OPL este ilustrata in figura 4.3.
+Pentru construirea hartilor probabilistice OCT sunt utilizati subiectii 1-8, iar subiectii 9-10 sunt rezervati evaluarii. Aceasta separare permite testarea metodei pe subiecti care nu au contribuit la construirea hartii. Harta probabilistica obtinuta pentru regiunea OPL este prezentata in figura 4.5, in sectiunea 4.5.
 
-![Figura OCT](mdPics/sampleOCT.png)
+Figura 4.3 prezinta un exemplu de imagine din setul de date OCT.
 
-*Sample din setul de date OCT.*
+![Figura 4.3](mdPics/sampleOCT.png)
+
+*Figura 4.3. Exemplu de imagine din setul de date OCT.*
 
 ### Date volumetrice CT
 
 Pentru investigarea posibilitatii de extindere a metodei la imagini tridimensionale au fost explorate volume CT si micro-CT din setul Human Bony Labyrinth. Aceste date permit analiza structurilor anatomice in trei dimensiuni si verificarea unor operatii necesare pentru construirea unei harti probabilistice volumetrice. In aceasta etapa, utilizarea volumelor CT are un caracter exploratoriu. Evaluarea cantitativa principala a metodei adaptive ramane concentrata pe seturile DRIVE si OCT.
 
+Relevanta investigarii imaginilor CT este sustinuta
+de evolutia tehnologiilor de achizitie
+(Douek et al., 2023) si de cercetarile privind
+segmentarea anatomica prin combinarea mai multor
+strategii de procesare (Shi et al., 2016).
+
 ### Pregatirea datelor pentru experimente
 
 Pentru asigurarea unor comparatii corecte, imaginile sunt prelucrate printr-o serie de operatii comune:
+
 1. Incarcarea imaginilor si a adnotarilor corespunzatoare
 2. Identificarea regiunilor valide si a structurilor anatomice de interes
 3. Alinierea sau normalizarea imaginilor intr-un sistem de referinta comun
@@ -332,21 +341,15 @@ Pentru asigurarea unor comparatii corecte, imaginile sunt prelucrate printr-o se
 
 Utilizarea unor imagini originale ca referinta permite calcularea unor indicatori cantitativi ai calitatii, precum PSNR si SSIM. In plus, mastile anatomice permit evaluarea separata a regiunilor de interes, pentru a observa daca reducerea zgomotului afecteaza structurile fine. Procedurile exacte de aliniere, construirea hartilor statistice si modelarea matematica a filtrarii adaptive sunt prezentate in subcapitolele urmatoare.
 
-Relevanta investigarii imaginilor CT este sustinuta
-de evolutia tehnologiilor de achizitie
-(Douek et al., 2023) si de cercetarile privind
-segmentarea anatomica prin combinarea mai multor
-strategii de procesare (Shi et al., 2016).
-
 ## 4.4. Alinierea si normalizarea anatomica a imaginilor
 
 Construirea unei harti statistice de probabilitate necesita ca structurile anatomice din imaginile utilizate sa fie reprezentate intr-un sistem de coordonate comparabil. In absenta alinierii, aceeasi structura poate ocupa pozitii diferite de la un subiect la altul, iar agregarea mastilor poate produce o harta neclara sau dificil de interpretat. In cadrul proiectului au fost implementate proceduri diferite pentru imaginile retiniene DRIVE si imaginile OCT, adaptate caracteristicilor anatomice ale acestora.
 
 ### Alinierea imaginilor DRIVE
 
-In cazul imaginilor retiniene, alinierea este realizata folosind pozitia discului optic, o structura anatomica relativ usor de identificat datorita luminozitatii sale ridicate. Procedura implementata in src/driveAlignment.py presupune identificarea centrului discului optic si deplasarea imaginii astfel incat acesta sa ajunga intr-o pozitie de referinta comuna. Identificarea automata foloseste canalul rosu al imaginii si o estimare a luminozitatii locale, calculata prin filtrare Gaussiana. Sunt luate in considerare doar regiunile valide din campul vizual, evitand selectarea zonelor apropiate de marginea retinei.
+In cazul imaginilor retiniene, alinierea este realizata folosind pozitia discului optic, o structura anatomica relativ usor de identificat datorita luminozitatii sale ridicate. Procedura implementata in `src/driveAlignment.py` presupune identificarea centrului discului optic si deplasarea imaginii astfel incat acesta sa ajunga intr-o pozitie de referinta comuna. Identificarea automata foloseste canalul rosu al imaginii si o estimare a luminozitatii locale, calculata prin filtrare Gaussiana. Sunt luate in considerare doar regiunile valide din campul vizual, evitand selectarea zonelor apropiate de marginea retinei.
 
-Pentru anumite imagini, implementarea permite si utilizarea unor coordonate corectate manual, salvate in fisierul results/drive_optic_disc_centers.json. Daca discul optic se afla in jumatatea stanga a imaginii, aceasta este reflectata orizontal, astfel incat orientarea sa sa fie comparabila cu a celorlalte imagini. 
+Pentru anumite imagini, implementarea permite si utilizarea unor coordonate corectate manual, salvate in fisierul `results/drive_optic_disc_centers.json`. Daca discul optic se afla in jumatatea stanga a imaginii, aceasta este reflectata orizontal, astfel incat orientarea sa sa fie comparabila cu a celorlalte imagini.
 
 Ulterior, se aplica o translatie catre o pozitie de referinta situata la aproximativ 80% din latimea imaginii si la jumatatea inaltimii. Aceeasi transformare este aplicata imaginii originale, mastii vasculare si mastii campului vizual. Pentru imaginile color se foloseste interpolarea biliniara, iar pentru mastile binare interpolarea prin cel mai apropiat vecin, pentru a evita introducerea unor valori intermediare.
 
@@ -356,7 +359,7 @@ Aceasta aliniere nu elimina complet variabilitatea anatomica dintre subiecti, da
 
 In imaginile OCT, straturile retiniene au o organizare aproximativ orizontala, insa forma si grosimea lor variaza intre subiecti si intre sectiunile aceluiasi volum. Pentru compararea acestora a fost implementata initial o metoda de aplatizare a retinei (flattening), care deplaseaza vertical fiecare coloana astfel incat o limita anatomica de referinta sa ajunga la aceeasi inaltime.
 
-Ulterior, a fost dezvoltata o normalizare bazata pe doua limite anatomice, implementata in src/retinalNormalization.py. Aceasta metoda transforma intervalul dintre o limita superioara si una inferioara intr-un interval vertical standardizat. In implementarea utilizata, limitele de referinta sunt prima si ultima dintre cele opt limite anatomice disponibile, iar pozitiile tinta implicite sunt randurile 100 si 350.
+Ulterior, a fost dezvoltata o normalizare bazata pe doua limite anatomice, implementata in `src/retinalNormalization.py`. Aceasta metoda transforma intervalul dintre o limita superioara si una inferioara intr-un interval vertical standardizat. In implementarea utilizata, limitele de referinta sunt prima si ultima dintre cele opt limite anatomice disponibile, iar pozitiile tinta implicite sunt randurile 100 si 350.
 
 Intensitatile sunt obtinute prin interpolare biliniara, iar mastile anatomice sunt transformate utilizand aceleasi coordonate, cu interpolare prin cel mai apropiat vecin. Normalizarea bazata pe doua limite reduce atat diferentele de pozitie, cat si o parte dintre diferentele de grosime ale retinei. Astfel, regiunea OPL poate fi comparata mai usor intre imagini.
 
@@ -366,16 +369,18 @@ Totusi, transformarea nu garanteaza suprapunerea perfecta a tuturor straturilor 
 
 Dupa alinierea sau normalizarea imaginilor, mastile anatomice sunt utilizate pentru estimarea probabilitatii de aparitie a structurilor fine in fiecare pozitie spatiala. Principiul este asemanator celui utilizat in construirea atlaselor anatomice probabilistice (Van Leemput, 2009), insa in aceasta cercetare rezultatul este folosit pentru ghidarea reducerii zgomotului.
 
-Considerăm un set de $N$ imagini, fiecare având o mască anatomică binară $M_i(x,y)$, definită prin:
+Consideram un set de $N$ imagini, fiecare avand o masca anatomica binara $M_i(x,y)$, definita prin:
 
-$$M_i(x,y) = \begin{cases} 1, & \text{dacă structura este prezentă} \\  0, & \text{în caz contrar} \end{cases}$$
+$$M_i(x,y) = \begin{cases} 1, & \text{daca structura este prezenta} \\  0, & \text{in caz contrar} \end{cases}$$
 
-Deoarece nu toate pozițiile sunt valide în fiecare imagine, introducem și o mască de validitate $V_i(x,y)$.
-Harta probabilistică este calculată prin:
+Deoarece nu toate pozitiile sunt valide in fiecare imagine, introducem si o masca de validitate $V_i(x,y)$.
+Harta probabilistica este calculata prin:
+
 $$P(x,y) = \frac{\sum_{i=1}^{N} M_i(x,y)V_i(x,y)}{\sum_{i=1}^{N} V_i(x,y)}$$
-pentru pozițiile în care numitorul este diferit de zero.
 
-Valorile hartii apartin intervalului ([0,1]). O valoare apropiata de 1 indica faptul ca structura a fost prezenta frecvent in pozitia respectiva, in timp ce o valoare apropiata de 0 indica o frecventa redusa. Aceasta probabilitate reprezinta o estimare statistica obtinuta din datele de antrenare, nu certitudinea ca structura exista intr-o imagine noua.
+pentru pozitiile in care numitorul este diferit de zero.
+
+Valorile hartii apartin intervalului $[0,1]$. O valoare apropiata de 1 indica faptul ca structura a fost prezenta frecvent in pozitia respectiva, in timp ce o valoare apropiata de 0 indica o frecventa redusa. Aceasta probabilitate reprezinta o estimare statistica obtinuta din datele de antrenare, nu certitudinea ca structura exista intr-o imagine noua.
 
 ### Harta probabilistica pentru vasele sanguine DRIVE
 
@@ -385,9 +390,11 @@ Prima varianta, denumita Direct Probability Map, este obtinuta prin agregarea ma
 A doua varianta, Smoothed Probability Map, aplica o netezire Gaussiana atat sumei mastilor vasculare, cat si numarului de observatii valide.
 Netezirea are rolul de a reduce sensibilitatea hartii la diferentele mici de pozitie dintre vasele sanguine ale subiectilor. De asemenea, permite extinderea graduala a probabilitatii in jurul regiunilor unde vasele apar frecvent.
 
-![Figura MapDRIVE](mdPics/mapDRIVE.png)
+Figura 4.4 prezinta harta probabilistica a vaselor sanguine pentru DRIVE.
 
-*Harta probabilistica rezultata pentru DRIVE.*
+![Figura 4.4](mdPics/mapDRIVE.png)
+
+*Figura 4.4. Harta probabilistica a vaselor sanguine pentru DRIVE.*
 
 ### Harta probabilistica pentru regiunea OPL
 
@@ -395,23 +402,30 @@ Pentru imaginile OCT, harta probabilistica este construita din mastile corespunz
 
 In proiect au fost investigate mai multe variante de construire a hartii, inclusiv aplatizarea retinei si normalizarea bazata pe doua limite anatomice.
 In evaluarea variantei V2, pozitiile sunt considerate suficient sustinute statistic daca exista cel putin cinci observatii valide. Regiunile fara suport suficient nu sunt tratate ca estimari anatomice de incredere.
-Pentru experimentele finale OCT V4 a fost construita o harta separata, salvata in results/opl_probability_map_v4_train.npy, astfel incat evaluarea sa fie realizata pe subiecti diferiti de cei folositi la construirea hartii.
+Pentru experimentele finale OCT V4 a fost construita o harta separata, salvata in `results/opl_probability_map_v4_train.npy`, astfel incat evaluarea sa fie realizata pe subiecti diferiti de cei folositi la construirea hartii.
 
-![Figura MapOCT](mdPics/mapOCT.png)
+Figura 4.5 prezinta harta probabilistica pentru regiunea OPL.
 
-*Harta probabilistica rezultata pentru OCT.*
+![Figura 4.5](mdPics/mapOCT.png)
+
+*Figura 4.5. Harta probabilistica pentru regiunea OPL.*
 
 ## 4.6. Modelarea matematica a filtrarii adaptive
 
 Metoda de filtrare propusa combina rezultatele a doua filtre Gaussiene cu intensitati diferite, utilizand harta probabilistica pentru stabilirea ponderii fiecaruia.
 
 Consideram imaginea afectata de zgomot $I_n$, pentru care sunt calculate doua rezultate:
+
 $$I_w = G_{\sigma_w} * I_n$$
+
 $$I_s = G_{\sigma_s} * I_n$$
+
 unde $I_w$ reprezinta imaginea filtrata slab, iar $I_s$ imaginea filtrata puternic.
 
 Combinarea adaptiva este definita prin:
+
 $$I_a(x,y) = w(x,y)I_w(x,y) + (1 - w(x,y))I_s(x,y)$$
+
 unde $w(x,y) \in [0,1]$ reprezinta ponderea filtrarii slabe.
 
 Astfel, pentru $w=1$, rezultatul corespunde filtrarii slabe, iar pentru $w=0$, rezultatul corespunde filtrarii puternice.
@@ -419,14 +433,17 @@ Astfel, pentru $w=1$, rezultatul corespunde filtrarii slabe, iar pentru $w=0$, r
 ### Filtrarea adaptiva pentru imaginile DRIVE
 
 In varianta de baza, ponderea este egala cu probabilitatea anatomica:
+
 $$w(x,y) = P(x,y)$$
 
 Pentru a controla intensitatea protectiei, a fost introdus un parametru suplimentar $\alpha$:
+
 $$w(x,y) = \min(1, \max(0, \alpha P_s(x,y)))$$
+
 unde $P_s$ reprezinta harta probabilistica netezita.
 
 Parametrul $\alpha$ este selectat prin evaluarea mai multor valori pe imaginile de antrenare, utilizand o procedura de tip *leave-one-out*. Criteriul de selectie este valoarea medie PSNR calculata in regiunile vasculare.
-In evaluarea DRIVE, implementarea foloseste $\alpha = 0.5$, iar zgomotul Gaussian sintetic are abaterea standard $\sigma_n = 0.08$, pentru imagini normalizate in intervalul [0,1].
+In evaluarea DRIVE, implementarea foloseste $\alpha = 0.5$, iar zgomotul Gaussian sintetic are abaterea standard $\sigma_n = 0.08$, pentru imagini normalizate in intervalul $[0,1]$.
 Prin aceasta formulare, protectia structurilor fine depinde de probabilitatea lor spatiala, dar poate fi ajustata pentru a evita o reducere insuficienta a zgomotului.
 
 ### Filtrarea adaptiva pentru imaginile OCT
@@ -434,11 +451,14 @@ Prin aceasta formulare, protectia structurilor fine depinde de probabilitatea lo
 Pentru imaginile OCT a fost investigata initial combinarea directa a filtrelor in functie de harta probabilistica, denumita V2.
 
 Ulterior, in varianta V4 a fost introdus un mecanism care tine cont si de nivelul zgomotului:
+
 $$w(x,y) = P(x,y)e^{-k\sigma_n}$$
+
 unde:
-* $P(x,y)$ reprezinta probabilitatea anatomica;
-* $\sigma_n$ reprezinta nivelul zgomotului;
-* $k$ reprezinta parametrul care controleaza sensibilitatea la zgomot.
+
+- $P(x,y)$ reprezinta probabilitatea anatomica;
+- $\sigma_n$ reprezinta nivelul zgomotului;
+- $k$ reprezinta parametrul care controleaza sensibilitatea la zgomot.
 
 Factorul exponential reduce ponderea filtrarii slabe pe masura ce nivelul zgomotului creste. Astfel, metoda poate acorda o importanta mai mare eliminarii zgomotului atunci cand imaginea este puternic afectata.
 Valorile parametrilor au fost investigate in etapa de validare, anterior evaluarii finale pe subiectii de test.
@@ -453,13 +473,13 @@ Principalul avantaj urmarit este obtinerea unui compromis mai bun intre eliminar
 Totusi, o harta probabilistica poate oferi protectie insuficienta structurilor care apar rar sau care prezinta o variabilitate anatomica ridicata. Din acest motiv, eficienta metodei trebuie evaluata experimental, prin comparatii cu filtre uniforme si variante de control.
 Rezultatele cantitative, inclusiv PSNR, SSIM si metricile calculate separat pentru structurile anatomice fine, sunt prezentate in capitolul 5.
 
-![Figura RezDRIVE](results/figures/drive/drive_11_full_comparison.png)
+Comparatia vizuala DRIVE este prezentata in sectiunea 5.5.3.
 
-*Comparatie vizuala DRIVE.*
+Figura 4.6 prezinta o comparatie vizuala OCT pentru subiectul 10, sectiunea 30, la $\sigma_n = 0.12$.
 
-![Figura RezOCT](results/visual_comparisons/opl_subject_10_slice_30_sigma_0.12.png)
+![Figura 4.6](results/visual_comparisons/opl_subject_10_slice_30_sigma_0.12.png)
 
-*Comparatie vizuala OCT.*
+*Figura 4.6. Comparatie vizuala OCT pentru subiectul 10, sectiunea 30, la $\sigma_n = 0.12$.*
 
 # 5. Implementare si studiu de caz
 
@@ -473,33 +493,36 @@ Evaluarea urmareste doua aspecte: calitatea globala a imaginilor filtrate si con
 
 Implementarea a fost realizata in limbajul Python, ales datorita bibliotecilor disponibile pentru procesarea imaginilor, calcule numerice si analiza rezultatelor experimentale.
 
-Principalele biblioteci utilizate sunt:
+Tabelul 5.1 prezinta bibliotecile utilizate in implementare.
 
-| Biblioteca	                                                 | Rol in proiect                                                                 |
-|-------------------------------------------------------------|--------------------------------------------------------------------------------|
-| NumPy	                                                      | Operatii cu matrici, masti anatomice si harti probabilistice                   |
-| OpenCV                                                      | 	Filtrare Gaussiana, transformari geometrice si procesarea imaginilor          |
-| SciPy                                                       | 	Prelucrarea datelor numerice si incarcarea adnotarilor OCT din fisiere MATLAB |
-| scikit-image                                                | 	Calculul metricilor de calitate si operatii de procesare a imaginilor         |
-| SimpleITK                                                   | 	Explorarea si prelucrarea imaginilor medicale volumetrice                     |
-| pandas	                                                     | Centralizarea si analiza rezultatelor experimentale                            |
-| Matplotlib | 	Generarea graficelor si a comparatiilor vizuale                               |
+*Tabelul 5.1. Bibliotecile utilizate in implementare.*
+
+| Biblioteca | Rol in proiect |
+| --- | --- |
+| NumPy | Operatii cu matrici, masti anatomice si harti probabilistice |
+| OpenCV | Filtrare Gaussiana, transformari geometrice si procesarea imaginilor |
+| SciPy | Prelucrarea datelor numerice si incarcarea adnotarilor OCT din fisiere MATLAB |
+| scikit-image | Calculul metricilor de calitate si operatii de procesare a imaginilor |
+| SimpleITK | Explorarea si prelucrarea imaginilor medicale volumetrice |
+| pandas | Centralizarea si analiza rezultatelor experimentale |
+| Matplotlib | Generarea graficelor si a comparatiilor vizuale |
 
 Python a fost preferat unor alternative precum C++ sau MATLAB deoarece permite implementarea rapida a experimentelor si integrarea bibliotecilor necesare intr-un singur mediu de lucru. C++ poate oferi avantaje de performanta, dar ar necesita mai mult efort pentru dezvoltarea si modificarea experimentelor, in timp ce MATLAB presupune utilizarea unui mediu software specializat.
 
 Codul este organizat modular, separand operatiile de procesare a imaginilor de procedurile experimentale si de analiza a rezultatelor. Structura generala a proiectului este urmatoarea:
+
 - MedicalImageDenoising
     - data
     - src
     - experiments
     - results
     - main.py
-    - readme.md 
+    - README.md
     - researchProj.md
 
-Directorul src/ contine functiile reutilizabile pentru alinierea imaginilor, normalizarea anatomica si filtrarea adaptiva.
-Directorul experiments/ contine procedurile de evaluare, configurarea experimentelor si generarea rezultatelor. De exemplu, evaluateDriveAdaptive.py realizeaza comparatiile pe imaginile DRIVE, iar evaluateAdaptiveV4Final.py evalueaza varianta finala a metodei pentru imaginile OCT.
-Rezultatele sunt salvate in directorul results/, sub forma de fisiere CSV pentru metricile numerice, fisiere NumPy pentru hartile probabilistice si imagini PNG pentru reprezentarile vizuale.
+Directorul `src/` contine functiile reutilizabile pentru alinierea imaginilor, normalizarea anatomica si filtrarea adaptiva.
+Directorul `experiments/` contine procedurile de evaluare, configurarea experimentelor si generarea rezultatelor. De exemplu, `evaluateDriveAdaptive.py` realizeaza comparatiile pe imaginile DRIVE, iar `evaluateAdaptiveV4Final.py` evalueaza varianta finala a metodei pentru imaginile OCT.
+Rezultatele sunt salvate in directorul `results/`, sub forma de fisiere CSV pentru metricile numerice, fisiere NumPy pentru hartile probabilistice si imagini PNG pentru reprezentarile vizuale.
 
 Aceasta organizare permite repetarea experimentelor, modificarea parametrilor si compararea variantelor metodei fara schimbarea componentelor de baza.
 
@@ -513,70 +536,63 @@ Pentru fiecare experiment, imaginile sunt pregatite si normalizate, dupa care es
 Pentru DRIVE, cele 20 de imagini de antrenare au fost utilizate pentru construirea hartilor probabilistice si selectarea parametrilor, iar cele 20 de imagini de test pentru evaluarea finala.
 
 Sunt comparate urmatoarele variante:
-* Weak Gaussian – filtrare Gaussiana slaba, cu nucleu 3 x 3 si (sigma=0.6).
-* Strong Gaussian – filtrare Gaussiana puternica, cu nucleu 7 x 7 si (sigma=1.8).
-* Adaptive Direct – filtrare adaptiva folosind harta probabilistica directa.
-* Adaptive Smoothed – filtrare adaptiva folosind harta probabilistica netezita.
-* Adaptive Smoothed Tuned – varianta netezita, cu parametrul de protectie (alpha=0.5).
-* Noise-Aware Control – combinare a celor doua filtre folosind o pondere constanta, fara adaptare spatiala.
 
-Parametrul $\alpha$ = 0.5 a fost selectat pe datele de antrenare, prin procedura leave-one-out descrisa in sectiunea 4.6, fara utilizarea imaginilor de test.
+- Weak Gaussian – filtrare Gaussiana slaba, cu nucleu $3 \times 3$ si $\sigma = 0.6$.
+- Strong Gaussian – filtrare Gaussiana puternica, cu nucleu $7 \times 7$ si $\sigma = 1.8$.
+- Adaptive Direct – filtrare adaptiva folosind harta probabilistica directa.
+- Adaptive Smoothed – filtrare adaptiva folosind harta probabilistica netezita.
+- Adaptive Smoothed Tuned – varianta netezita, cu parametrul de protectie $\alpha = 0.5$.
+- Noise-Aware Control – combinare a celor doua filtre folosind o pondere constanta, fara adaptare spatiala.
+
+Parametrul $\alpha = 0.5$ a fost selectat pe datele de antrenare, prin procedura leave-one-out descrisa in sectiunea 4.6, fara utilizarea imaginilor de test.
 
 ### Configurarea experimentelor OCT
 
 Pentru OCT, harta probabilistica finala a fost construita folosind subiectii 1–8, iar evaluarea a fost realizata pe subiectii 9 si 10, dupa normalizarea anatomica descrisa in sectiunea 4.4.
 
 In experimentele finale sunt comparate:
-* Weak Gaussian – filtrare slaba.
-* Strong Gaussian – filtrare puternica.
-* Adaptive V2 – combinare adaptiva pe baza hartii probabilistice.
-* Adaptive V4 – filtrare adaptiva care tine cont si de nivelul zgomotului.
-* Noise-Aware Control – combinare cu pondere constanta, ajustata in functie de nivelul zgomotului.
 
-Parametrul $k$ al variantei V4 este configurat in functie de nivelul zgomotului. Valorile utilizate in evaluarea finala sunt prezentate in tabelul urmator:
+- Weak Gaussian – filtrare slaba.
+- Strong Gaussian – filtrare puternica.
+- Adaptive V2 – combinare adaptiva pe baza hartii probabilistice.
+- Adaptive V4 – filtrare adaptiva care tine cont si de nivelul zgomotului.
+- Noise-Aware Control – combinare cu pondere constanta, ajustata in functie de nivelul zgomotului.
 
-| Nivel zgomot | 	Parametrul (k) |
-|--------------|-----------------|
-| 0.04         | 	0              |
-|0.08	|15|
-|0.12	|20|
+Parametrul $k$ al variantei V4 este configurat in functie de nivelul zgomotului.
+
+Tabelul 5.2 prezinta valorile parametrului $k$ in functie de nivelul zgomotului pentru OCT.
+
+*Tabelul 5.2. Valorile parametrului $k$ in functie de nivelul zgomotului pentru OCT.*
+
+| Nivel de zgomot $\sigma_n$ | Parametrul $k$ |
+| --- | --- |
+| 0.04 | 0 |
+| 0.08 | 15 |
+| 0.12 | 20 |
 
 In total, evaluarea finala cuprinde 22 de sectiuni OCT valide pentru fiecare nivel de zgomot, provenite de la cei doi subiecti de test.
 
 ### Sinteza configuratiei experimentale
 
-| Caracteristica                                           | 	DRIVE                   | 	OCT                           |
-|----------------------------------------------------------|--------------------------|--------------------------------|
-| Structuri analizate                                      | 	Vase sanguine           | 	Regiunea OPL                  |
-| Date de test	                                            | 20 imagini	              | 22 sectiuni valide, 2 subiecti |
-| Aliniere                                                 | 	Pozitia discului optic	 | Normalizare pe doua limite     |
-| Niveluri de zgomot	                                      | 0.08	                    | 0.04, 0.08, 0.12               |
-| Metoda adaptiva finala                                   | 	Adaptive Smoothed Tuned | 	Adaptive V4                   |
-| Parametru adaptiv	                                       | (alpha=0.5)	             | (k=0,15,20)              |
-| Evaluare structurala	| Vase subtiri si groase	  | Regiunea OPL             |
+Tabelul 5.3 prezinta sinteza configuratiei experimentale DRIVE si OCT.
 
-Fluxul de evaluare este prezentat in schema urmatoare:
+*Tabelul 5.3. Sinteza configuratiei experimentale DRIVE si OCT.*
 
-```text
-[Date de antrenare si adnotari]
-       │
-       ▼
-[Aliniere si normalizare]
-       │
-       ▼
-[Harta probabilistica] ────────────────┐
-                                       │
-[Date de test separate]                │
-       │                               │
-       ▼                               ▼
-[Adaugarea zgomotului] ────────► [Filtrare adaptiva] ──► [Evaluare fata de imaginea originala]
-       │              │                  ▲                          │
-       ▼              ▼                  │                          ▼
-[Filtre de referinta] ───────────────────┘               [Metrici globale si anatomice]
-                                                                    │
-                                                                    ▼
-                                                         [Analiza comparativa si statistica]
-```
+| Caracteristica | DRIVE | OCT |
+| --- | --- | --- |
+| Structuri analizate | Vase sanguine | Regiunea OPL |
+| Date de test | 20 imagini | 22 sectiuni valide, 2 subiecti |
+| Aliniere | Pozitia discului optic | Normalizare pe doua limite |
+| Niveluri de zgomot | 0.08 | 0.04, 0.08, 0.12 |
+| Metoda adaptiva finala | Adaptive Smoothed Tuned | Adaptive V4 |
+| Parametru adaptiv | $\alpha = 0.5$ | $k = 0, 15, 20$ |
+| Evaluare structurala | Vase subtiri si groase | Regiunea OPL |
+
+Figura 5.1 ilustreaza fluxul de evaluare experimentala.
+
+![Fluxul de evaluare experimentala](mdPics/figura1.png)
+
+*Figura 5.1. Fluxul de evaluare experimentala.*
 
 Prin aplicarea tuturor metodelor asupra acelorasi imagini zgomotoase, diferentele obtinute pot fi atribuite mai usor strategiilor de filtrare, fara influenta unor conditii de testare diferite.
 
@@ -585,25 +601,29 @@ Prin aplicarea tuturor metodelor asupra acelorasi imagini zgomotoase, diferentel
 Pentru evaluarea rezultatelor sunt utilizate metrici globale ale calitatii imaginii, precum si metrici calculate exclusiv in regiunile anatomice de interes.
 Aceasta distinctie este importanta deoarece o metoda poate obtine o calitate globala buna, dar poate estompa structuri anatomice fine, care ocupa doar o parte redusa din imagine.
 
-### Peak Signal to Noise Ratio (PSNR)
+### Peak Signal-to-Noise Ratio (PSNR)
 
-PSNR masoara diferenta dintre imaginea de referinta si imaginea filtrata, fiind exprimat in decibeli (dB).
+PSNR exprima calitatea imaginii filtrate fata de imaginea de referinta pe baza erorii medii patratice, fiind exprimat in decibeli (dB).
 Pentru o imagine cu intensitati normalizate in intervalul $[0,1]$, metrica este definita prin:
 
 $$\text{PSNR} = 10 \log_{10} \left( \frac{1}{\text{MSE}} \right)$$
+
 unde $\text{MSE}$ reprezinta eroarea medie patratica:
+
 $$\text{MSE} = \frac{1}{N} \sum_{i=1}^{N} (I_i - \hat{I}_i)^2$$
+
 unde:
-* **$I_i$** — intensitatea pixelului din imaginea de referinta;
-* **$\hat{I}_i$** — intensitatea corespunzatoare din imaginea filtrata;
-* **$N$** — numarul total de pixeli din regiunea evaluata.
+
+- **$I_i$** — intensitatea pixelului din imaginea de referinta;
+- **$\hat{I}_i$** — intensitatea corespunzatoare din imaginea filtrata;
+- **$N$** — numarul total de pixeli din regiunea evaluata.
 
 O valoare PSNR mai mare indica o diferenta medie patratica mai mica fata de imaginea originala.
 In experimente sunt calculate atat valori PSNR globale, cat si valori limitate la regiunile anatomice de interes.
 
-PSNR a fost folosit de asemenea in evaluarea separata a conservarii structurilor fine, folosindu-se doar pixeli care apartin unei masti anatomice. Aceasta evaluare permite identificarea diferentelor care ar putea fi mascate de rezultatele globale.
+PSNR a fost folosit de asemenea in evaluarea separata a conservarii structurilor fine, folosindu-se doar pixelii care apartin unei masti anatomice. Aceasta evaluare permite identificarea diferentelor care ar putea fi mascate de rezultatele globale.
 Pentru DRIVE sunt analizate separat vasele sanguine si fundalul imaginii. In plus, vasele sunt clasificate in vase subtiri si groase pe baza grosimii locale estimate, iar metricile sunt calculate pe pixelii corespunzatori liniilor centrale ale acestor vase.
-Pentru OCT este calculat PSNR in regiunea OPL, utilizand mastile obtinute din adnotarile anatomice. 
+Pentru OCT este calculat PSNR in regiunea OPL, utilizand mastile obtinute din adnotarile anatomice.
 
 ### Structural Similarity Index (SSIM)
 
@@ -611,11 +631,13 @@ SSIM evalueaza similaritatea structurala dintre doua imagini, tinand cont de lum
 Formula generala este definita prin:
 
 $$\text{SSIM}(x,y) = \frac{(2\mu_x\mu_y + C_1)(2\sigma_{xy} + C_2)}{(\mu_x^2 + \mu_y^2 + C_1)(\sigma_x^2 + \sigma_y^2 + C_2)}$$
+
 unde:
-* **$\mu_x, \mu_y$** — mediile locale ale imaginilor;
-* **$\sigma_x^2, \sigma_y^2$** — variantele locale;
-* **$\sigma_{xy}$** — covarianta dintre cele doua imagini;
-* **$C_1, C_2$** — constante utilizate pentru a stabiliza diviziunea cu un numitor apropiat de zero.
+
+- **$\mu_x, \mu_y$** — mediile locale ale imaginilor;
+- **$\sigma_x^2, \sigma_y^2$** — variantele locale (dispersiile);
+- **$\sigma_{xy}$** — covarianta locala dintre cele doua imagini;
+- **$C_1, C_2$** — constante utilizate pentru a stabiliza diviziunea cu un numitor apropiat de zero.
 
 Valorile apropiate de $1$ indica o similaritate structurala ridicata.
 SSIM a fost utilizat in etapa initiala de comparare a filtrelor conventionale. Pentru evaluarea finala a metodei adaptive, accentul este pus pe PSNR si pe metricile specifice structurilor anatomice.
@@ -624,11 +646,14 @@ SSIM a fost utilizat in etapa initiala de comparare a filtrelor conventionale. P
 
 MAE masoara diferenta absoluta medie dintre intensitatile imaginii originale si cele ale imaginii filtrate:
 
-$$\text{MAE} = \frac{1}{N} \sum_{i=1}^{N} \vert{}I_i - \hat{I}_i\vert{}$$
+$$\text{MAE} = \frac{1}{N} \sum_{i=1}^{N} \left| I_i - \hat{I}_i \right|$$
+
 unde:
-* **$I_i$** — intensitatea pixelului din imaginea originala;
-* **$\hat{I}_i$** — intensitatea corespunzatoare din imaginea filtrata;
-* **$N$** — numarul total de pixeli din regiunea evaluata.
+
+- **$I_i$** — intensitatea pixelului din imaginea originala;
+- **$\hat{I}_i$** — intensitatea corespunzatoare din imaginea filtrata;
+- **$N$** — numarul total de pixeli din regiunea evaluata.
+
 In experimentele OCT, aceasta metrica este calculata in regiunea OPL si permite evaluarea erorii medii de intensitate in zona anatomica analizata.
 Spre deosebire de PSNR, pentru MAE o valoare mai mica indica un rezultat mai bun.
 
@@ -638,20 +663,22 @@ Pentru evaluarea conservarii contururilor este utilizata eroarea de gradient, ca
 
 Eroarea de gradient este calculata prin:
 
-$$E_{\nabla} = \frac{1}{\vert{}M\vert{}} \sum_{i \in M} \left\vert{} \nabla I_i - \nabla \hat{I}_i \right\vert{}_2$$
+$$E_{\nabla} = \frac{1}{|M|} \sum_{i \in M} \left\lVert \nabla I_i - \nabla \hat{I}_i \right\rVert_2$$
+
 unde:
-* **$\nabla I_i$** — gradientul din imaginea de referinta;
-* **$\nabla \hat{I}_i$** — gradientul corespunzator din imaginea filtrata;
-* **$M$** — regiunea de interes (iar $\vert{}M\vert{}$ reprezinta cardinalul/numarul de elemente al acesteia).
+
+- **$\nabla I_i$** — gradientul din imaginea de referinta;
+- **$\nabla \hat{I}_i$** — gradientul corespunzator din imaginea filtrata;
+- **$M$** — regiunea de interes (iar $|M|$ reprezinta cardinalul/numarul de elemente al acesteia).
 
 In implementare, gradientii sunt estimati folosind operatorul Sobel.
 O valoare mai mica indica o diferenta mai redusa intre contururile imaginii originale si cele ale imaginii filtrate.
 Aceasta metrica este relevanta pentru cercetarea noastra deoarece structurile anatomice fine pot fi afectate de filtrare chiar si atunci cand diferentele globale de intensitate sunt reduse.
 
-### 5.3.1. Exemplu experimental sintetic
+## 5.4. Exemplu experimental sintetic
 
 Pentru ilustrarea metodei propuse a fost realizat un
-experiment pe imagini artificiale de dimensiune 64 x 64
+experiment pe imagini artificiale de dimensiune $64 \times 64$
 pixeli, care simuleaza prezenta unei structuri anatomice
 subtiri.
 
@@ -679,15 +706,15 @@ uniform de intensitate 0.65.
 
 Peste aceasta imagine a fost adaugat zgomot Gaussian
 cu abaterea standard $\sigma_n=0.08$, utilizand
-un seed fix pentru reproductibilitate.
+o valoare initiala fixa (seed) pentru reproductibilitate.
 
 **Etapa 3. Aplicarea filtrelor**
 
 Asupra imaginii zgomotoase au fost aplicate doua
 filtre Gaussiene:
 
-- Weak Gaussian: nucleu 3 x 3, $\sigma=0.6$;
-- Strong Gaussian: nucleu 7 x 7, $\sigma=1.8$.
+- Weak Gaussian: nucleu $3 \times 3$, $\sigma=0.6$;
+- Strong Gaussian: nucleu $7 \times 7$, $\sigma=1.8$.
 
 Rezultatul adaptiv este calculat folosind varianta
 de baza a metodei propuse:
@@ -699,15 +726,20 @@ slaba primeste o pondere mai mare, iar in regiunile
 cu probabilitate zero este utilizata filtrarea
 puternica.
 
-![Exemplu experimental sintetic](results/synthetic_example/synthetic_example.png)
+Figura 5.2 prezinta construirea hartii probabilistice si aplicarea filtrarii adaptive pe imagini artificiale.
 
-*Construirea hartii probabilistice si aplicarea
-filtrarii adaptive pe imagini artificiale.*
+![Figura 5.2](results/synthetic_example/synthetic_example.png)
+
+*Figura 5.2. Construirea hartii probabilistice si aplicarea filtrarii adaptive pe imagini artificiale.*
 
 **Etapa 4. Evaluarea rezultatelor**
 
+Tabelul 5.4 prezinta valorile PSNR pentru exemplul experimental sintetic.
+
+*Tabelul 5.4. Rezultatele PSNR pentru exemplul experimental sintetic.*
+
 | Metoda | PSNR global (dB) | PSNR structura (dB) |
-|---|---:|---:|
+| --- | --- | --- |
 | Noisy | 21.959 | 22.617 |
 | Weak Gaussian | 27.028 | 17.365 |
 | Strong Gaussian | 28.398 | 10.383 |
@@ -726,95 +758,109 @@ Scopul experimentului este ilustrarea mecanismului
 de functionare al metodei, nu demonstrarea
 superioritatii sale generale.
 
-## 5.4. Experimente pe imagini retiniene DRIVE
+## 5.5. Experimente pe imagini retiniene DRIVE
 
 Primul studiu de caz urmareste evaluarea metodei adaptive pe imagini retiniene, cu accent pe conservarea vaselor sanguine. Aceste structuri reprezinta un exemplu relevant pentru cercetare, deoarece vasele subtiri pot avea un contrast redus si pot fi afectate de aplicarea unei filtrari prea puternice.
-Experimentele au fost realizate pe cele 20 de imagini din setul de test DRIVE, folosind hartile probabilistice construite din imaginile de antrenare. Pentru fiecare imagine a fost adaugat zgomot Gaussian sintetic, cu abaterea standard (sigma_n=0.08), iar metodele de filtrare au fost evaluate in aceleasi conditii.
-Au fost comparate filtrele Gaussiene slabe si puternice, variantele adaptive bazate pe harti directe si netezite, varianta cu parametrul (alpha=0.5) si o metoda de control care utilizeaza o pondere constanta.
+Experimentele au fost realizate pe cele 20 de imagini din setul de test DRIVE, folosind hartile probabilistice construite din imaginile de antrenare. Pentru fiecare imagine a fost adaugat zgomot Gaussian sintetic, cu abaterea standard $\sigma_n = 0.08$, iar metodele de filtrare au fost evaluate in aceleasi conditii.
+Au fost comparate filtrele Gaussiene slabe si puternice, variantele adaptive bazate pe harti directe si netezite, varianta cu parametrul $\alpha = 0.5$ si o metoda de control care utilizeaza o pondere constanta.
 
-### 5.4.1. Evaluarea calitatii globale si a regiunilor vasculare
+### 5.5.1. Evaluarea calitatii globale si a regiunilor vasculare
 
-Rezultatele medii obtinute pe cele 20 de imagini sunt prezentate in tabelul urmator.
+Tabelul 5.5 prezinta rezultatele medii globale si vasculare pe DRIVE.
 
-| Metoda	                  | PSNR global (dB)    | 	PSNR vase (dB)	 | Eroare gradient vascular |
-|--------------------------|---------------------|-----------------|--------------------------|
-| Weak Gaussian	           | 27.929	             | 27.922	            |0.21751           |
-| Strong Gaussian          | 	32.946	            | 32.631          | 	0.12346                 |
-| Adaptive Direct	         | 32.779	| 32.533	         | 0.12279                  |
-| Adaptive Smoothed        | 	32.858| 	32.635         | 	0.12143                 |
-| Noise-Aware Control      | 	32.923	| 32.684| 	0.12132                 |
-| Adaptive Smoothed Tuned	 | 32.957	| 32.724	| 0.12100                  |
+*Tabelul 5.5. Rezultatele medii globale si vasculare pe DRIVE.*
 
-Rezultatele indica faptul ca filtrarea Gaussiana slaba nu elimina suficient zgomotul, obtinand valori PSNR semnificativ mai mici decat celelalte metode. Filtrarea Gaussiana puternica imbunatateste considerabil calitatea globala, insa poate afecta contururile vasculare.
+| Metoda | PSNR global (dB) | PSNR vase (dB) | Eroare gradient vascular |
+| --- | --- | --- | --- |
+| Weak Gaussian | 27.929 | 27.922 | 0.21751 |
+| Strong Gaussian | 32.946 | 32.631 | 0.12346 |
+| Adaptive Direct | 32.779 | 32.533 | 0.12279 |
+| Adaptive Smoothed | 32.858 | 32.635 | 0.12143 |
+| Noise-Aware Control | 32.923 | 32.684 | 0.12132 |
+| Adaptive Smoothed Tuned | 32.957 | 32.724 | 0.12100 |
+
+Rezultatele indica faptul ca filtrarea Gaussiana slaba nu elimina suficient zgomotul, obtinand valori PSNR considerabil mai mici decat celelalte metode. Filtrarea Gaussiana puternica imbunatateste considerabil calitatea globala, insa poate afecta contururile vasculare.
 Varianta Adaptive Smoothed Tuned obtine cel mai mare PSNR global si cel mai mare PSNR vascular dintre metodele evaluate. In comparatie cu Strong Gaussian, imbunatatirea medie a PSNR vascular este de aproximativ 0.093 dB, iar fata de Noise-Aware Control este de aproximativ 0.040 dB.
 
 Desi diferentele numerice sunt relativ mici, acestea sunt relevante pentru obiectivul cercetarii, deoarece sunt calculate in regiunile anatomice care trebuie protejate.
 In plus, varianta propusa obtine cea mai mica eroare medie de gradient vascular, sugerand o conservare mai buna a variatiilor locale de intensitate asociate structurilor vasculare.
 
-### 5.4.2. Evaluarea conservarii vaselor subtiri si groase
+### 5.5.2. Evaluarea conservarii vaselor subtiri si groase
 
 Pentru o analiza mai detaliata, vasele sanguine au fost impartite in doua categorii, in functie de grosimea lor locala. Evaluarea este realizata pe liniile centrale ale vaselor, pentru a analiza separat comportamentul filtrarii asupra structurilor de dimensiuni diferite.
-Rezultatele sunt prezentate in tabelul urmator.
+Tabelul 5.6 prezinta valorile PSNR mediu pentru vasele subtiri si groase din DRIVE (dB).
 
-| Metoda	| PSNR vase subtiri (dB) | 	PSNR vase groase (dB) |
-|---------------------------------------|--------------------------------------------|------------------------|
- | Strong Gaussian	| 32.655                                     | 	32.430                |
-|  Noise-Aware Control| 	32.709	                                   | 32.545                 |
- | Adaptive Smoothed	| 32.754                                     | 	32.471                |
-| Adaptive Smoothed Tuned	| 32.760                                     | 	32.566           |
+*Tabelul 5.6. PSNR mediu pentru vasele subtiri si groase din DRIVE (dB).*
+
+| Metoda | PSNR vase subtiri (dB) | PSNR vase groase (dB) |
+| --- | --- | --- |
+| Strong Gaussian | 32.655 | 32.430 |
+| Noise-Aware Control | 32.709 | 32.545 |
+| Adaptive Smoothed | 32.754 | 32.471 |
+| Adaptive Smoothed Tuned | 32.760 | 32.566 |
 
 Pentru vasele subtiri, metoda propusa obtine o imbunatatire medie de 0.105 dB fata de Strong Gaussian si de 0.051 dB fata de Noise-Aware Control.
 Pentru vasele groase, imbunatatirile medii sunt de 0.136 dB si, respectiv, 0.021 dB.
 
 Aceste rezultate arata ca utilizarea hartii probabilistice poate contribui la conservarea structurilor vasculare de dimensiuni diferite. Totusi, beneficiul nu este uniform, iar diferentele fata de metoda de control sunt mai reduse pentru vasele groase.
 
-![Figura sangDRIVEgraf](mdPics/drive_structural_psnr_report.png)
+Figura 5.3 prezinta valorile PSNR pentru vasele subtiri si groase din setul DRIVE.
 
-*Tabela de mai sus in format grafic.*
+![Figura 5.3](mdPics/drive_structural_psnr_report.png)
 
-### 5.4.3. Comparatii vizuale
+*Figura 5.3. PSNR pentru vasele subtiri si groase din setul DRIVE.*
+
+### 5.5.3. Comparatii vizuale
 
 Evaluarea numerica este completata prin comparatii vizuale intre imaginile originale, imaginile afectate de zgomot si rezultatele filtrarii. Pentru exemplificare a fost selectata imaginea 11 din setul DRIVE.
 
-![Figura CompFullDRIVE](results/figures/drive/drive_11_full_comparison.png)
+Figura 5.4 prezinta o comparatie generala a metodelor de filtrare pentru imaginea 11 din DRIVE.
 
-*Comparatia generala intre metodele de filtrare.*
+![Figura 5.4](results/figures/drive/drive_11_full_comparison.png)
+
+*Figura 5.4. Comparatie generala a metodelor de filtrare pentru imaginea 11 din DRIVE.*
 
 Prima reprezentare permite observarea efectului general al filtrarii asupra imaginii retiniene si compararea vizuala a rezultatelor obtinute prin metodele evaluate.
 Pentru examinarea mai detaliata a structurilor anatomice fine, este utilizata o reprezentare a regiunilor vasculare.
 
-![Figura CompFullDRIVEsang](results/figures/drive/drive_11_vessel_detail.png)
+Figura 5.5 prezinta detalii ale vaselor sanguine pentru imaginea 11 din DRIVE.
 
-*Detaliile vaselor sanguine si diferentele locale.*
+![Figura 5.5](results/figures/drive/drive_11_vessel_detail.png)
+
+*Figura 5.5. Detalii ale vaselor sanguine pentru imaginea 11 din DRIVE.*
 
 Aceasta reprezentare permite observarea diferentelor locale dintre metode, in special in regiunile in care vasele sanguine sunt subtiri si pot fi afectate de estompare.
 In completare, au fost generate harti ale erorilor absolute fata de imaginea de referinta.
 
-![Figura CompFullDRIVEerr](results/figures/drive/final/drive_11_absolute_errors.png)
+Figura 5.6 prezinta hartile erorilor absolute pentru imaginea 11 din DRIVE.
 
-*Erorile absolute fata de imaginea originala.*
+![Figura 5.6](results/figures/drive/final/drive_11_absolute_errors.png)
+
+*Figura 5.6. Harti ale erorilor absolute pentru imaginea 11 din DRIVE.*
 
 Hartile erorilor evidentiaza regiunile in care rezultatele filtrarii difera de imaginea originala. Acestea sunt utile deoarece unele diferente pot fi dificil de observat direct in imaginile filtrate.
-Rezultatele experimentale indica un avantaj al variantei adaptive pentru metricile vasculare analizate. Consistenta acestor imbunatatiri intre imaginile de test este examinata in subcapitolul 5.6.
+Rezultatele experimentale indica un avantaj al variantei adaptive pentru metricile vasculare analizate. Consistenta acestor imbunatatiri intre imaginile de test este examinata in subcapitolul 5.7.
 
-## 5.5. Experimente pe imagini OCT
+## 5.6. Experimente pe imagini OCT
 
 Al doilea studiu de caz urmareste evaluarea metodei adaptive pe imagini OCT, cu accent pe conservarea regiunii OPL.
 Spre deosebire de imaginile DRIVE, imaginile OCT contin structuri anatomice organizate in straturi, iar pozitia acestora variaza intre subiecti. Din acest motiv, inainte de construirea hartii probabilistice a fost aplicata normalizarea anatomica bazata pe doua limite.
 
 Evaluarea finala a fost realizata pe 22 de sectiuni valide provenite de la subiectii 9 si 10, folosind trei niveluri de zgomot Gaussian: 0.04, 0.08, 0.12. Au fost comparate metodele Weak Gaussian, Strong Gaussian, Adaptive V2, Adaptive V4 si Noise-Aware Control.
 
-### 5.5.1. Evaluarea calitatii in regiunea OPL
+### 5.6.1. Evaluarea calitatii in regiunea OPL
 
-Rezultatele medii PSNR pentru regiunea OPL sunt prezentate in tabelul urmator.
+Tabelul 5.7 prezinta valorile PSNR mediu in regiunea OPL (dB).
 
-| Metoda	                              | (sigma_n=0.04)	       | (sigma_n=0.08) | 	(sigma_n=0.12) |
-|--------------------------------------|-----------------------|----------------|-----------------|
-|  Weak Gaussian| 	33.412	              | 27.809         | 	24.406         |
-| Strong Gaussian	| 32.243                | 	31.238        | 	29.975         |
-| Adaptive V2	| 33.585| 	30.774	       | 28.300         |
-| Adaptive V4| 	33.585	| 31.427	        | 29.982          |
-| Noise-Aware Control| 	32.760	| 31.324         | 	29.983        |
+*Tabelul 5.7. PSNR mediu in regiunea OPL (dB).*
+
+| Metoda | $\sigma_n = 0.04$ | $\sigma_n = 0.08$ | $\sigma_n = 0.12$ |
+| --- | --- | --- | --- |
+| Weak Gaussian | 33.412 | 27.809 | 24.406 |
+| Strong Gaussian | 32.243 | 31.238 | 29.975 |
+| Adaptive V2 | 33.585 | 30.774 | 28.300 |
+| Adaptive V4 | 33.585 | 31.427 | 29.982 |
+| Noise-Aware Control | 32.760 | 31.324 | 29.983 |
 
 La nivelul redus de zgomot, Adaptive V4 obtine un PSNR OPL de 33.585 dB, depasind Strong Gaussian cu aproximativ 1.341 dB si Noise-Aware Control cu aproximativ 0.825 dB.
 La nivelul intermediar, Adaptive V4 obtine 31.427 dB, comparativ cu 31.324 dB pentru metoda de control. Imbunatatirea este de aproximativ 0.102 dB.
@@ -822,30 +868,40 @@ La nivelul ridicat de zgomot, Adaptive V4 si Noise-Aware Control obtin rezultate
 
 Aceasta evolutie indica faptul ca avantajul adaptarii spatiale este mai evident atunci cand nivelul zgomotului permite conservarea unor detalii anatomice. La zgomot ridicat, necesitatea unei filtrari mai puternice reduce contributia hartii probabilistice.
 
-![Figura octGraf](mdPics/oct_opl_psnr_report.png)
+Figura 5.7 prezinta valorile PSNR in regiunea OPL pentru cele trei niveluri de zgomot.
 
-*Tabela de mai sus in format grafic.*
+![Figura 5.7](mdPics/oct_opl_psnr_report.png)
 
-### 5.5.2. Evaluarea calitatii globale
+*Figura 5.7. PSNR in regiunea OPL pentru cele trei niveluri de zgomot.*
+
+### 5.6.2. Evaluarea calitatii globale
 
 Pentru a verifica daca protectia regiunii OPL afecteaza calitatea generala a imaginii, a fost calculat si PSNR global.
 
-|Metoda|	(sigma_n=0.04)	|(sigma_n=0.08)	|(sigma_n=0.12)|
-|------|--------------------|---------------|--------------|
-|Weak Gaussian	|33.165	|27.735	|24.411|
-|Strong Gaussian|	31.008|	30.249	|29.235|
-|Adaptive V2	|31.251	|30.183	|28.868|
-|Adaptive V4	|31.251	|30.290|	29.238|
-|Noise-Aware Control	|31.553|	30.355	|29.251|
+Tabelul 5.8 prezinta valorile PSNR global mediu pentru imaginile OCT (dB).
+
+*Tabelul 5.8. PSNR global mediu pentru imaginile OCT (dB).*
+
+| Metoda | $\sigma_n = 0.04$ | $\sigma_n = 0.08$ | $\sigma_n = 0.12$ |
+| --- | --- | --- | --- |
+| Weak Gaussian | 33.165 | 27.735 | 24.411 |
+| Strong Gaussian | 31.008 | 30.249 | 29.235 |
+| Adaptive V2 | 31.251 | 30.183 | 28.868 |
+| Adaptive V4 | 31.251 | 30.290 | 29.238 |
+| Noise-Aware Control | 31.553 | 30.355 | 29.251 |
 
 Rezultatele arata ca metoda cu cel mai bun PSNR in regiunea OPL nu este neaparat si metoda cu cel mai bun PSNR global.
 La zgomot redus, Weak Gaussian obtine cea mai buna valoare globala, deoarece filtrarea puternica modifica inutil unele regiuni ale imaginii.
 Adaptive V4 favorizeaza conservarea regiunii OPL, dar obtine un PSNR global mai mic decat Weak Gaussian. Aceasta diferenta reflecta compromisul dintre obiectivul de protectie anatomica si optimizarea calitatii globale.
 La nivelurile mai ridicate de zgomot, rezultatele globale ale variantei Adaptive V4 sunt apropiate de cele ale filtrarii Gaussiene puternice si ale metodei de control.
 
-### 5.5.3. Evaluarea conservarii contururilor OPL
+### 5.6.3. Evaluarea conservarii contururilor OPL
 
 Pentru evaluarea conservarii contururilor este utilizata eroarea de gradient calculata in regiunea OPL.
+
+Tabelul 5.9 prezinta eroarea medie de gradient in regiunea OPL.
+
+*Tabelul 5.9. Eroarea medie de gradient in regiunea OPL.*
 
 | Metoda | $\sigma_n = 0.04$ | $\sigma_n = 0.08$ | $\sigma_n = 0.12$ |
 | --- | --- | --- | --- |
@@ -854,9 +910,11 @@ Pentru evaluarea conservarii contururilor este utilizata eroarea de gradient cal
 | **Adaptive V4** | 0.07786 | 0.09022 | 0.09410 |
 | **Noise-Aware Control** | 0.09115 | 0.09352 | 0.09464 |
 
-![Eroarea de gradient OPL](results/final_figures/opl_gradient_error.png)
+Figura 5.8 prezinta evolutia erorii de gradient in regiunea OPL.
 
-* Evolutia erorii de gradient in regiunea OPL pentru metodele evaluate.*
+![Figura 5.8](results/final_figures/opl_gradient_error.png)
+
+*Figura 5.8. Evolutia erorii de gradient in regiunea OPL.*
 
 La zgomot redus, Weak Gaussian obtine cea mai mica eroare de gradient, in timp ce Adaptive V4 obtine o valoare mai mica decat Strong Gaussian si Noise-Aware Control.
 
@@ -864,27 +922,31 @@ La zgomot intermediar si ridicat, Adaptive V4 obtine o eroare de gradient usor m
 
 Aceste rezultate sugereaza ca adaptarea filtrarii poate contribui la conservarea contururilor OPL, insa avantajul depinde de intensitatea zgomotului.
 
-### 5.5.4. Comparatii vizuale
+### 5.6.4. Comparatii vizuale
 
 Pentru completarea evaluarii numerice au fost generate comparatii vizuale pentru subiectii de test, la diferite niveluri de zgomot.
 In aceste reprezentari sunt comparate imaginea originala, imaginea zgomotoasa si rezultatele obtinute prin metodele de filtrare. Au fost generate si detalii locale ale regiunii OPL, pentru a facilita observarea diferentelor dintre contururi.
 
-![Figura vizual_oct1](results/visual_comparisons/opl_subject_09_slice_30_sigma_0.08.png)
+Figura 5.9 prezinta o comparatie vizuala OCT pentru subiectul 9, sectiunea 30, la $\sigma_n = 0.08$.
 
-*Comparatie vizuala OCT la nivel intermediar de zgomot.*
+![Figura 5.9](results/visual_comparisons/opl_subject_09_slice_30_sigma_0.08.png)
 
-![Figura vizual_oct2](results/visual_comparisons/opl_subject_09_slice_30_sigma_0.12.png)
+*Figura 5.9. Comparatie vizuala OCT pentru subiectul 9, sectiunea 30, la $\sigma_n = 0.08$.*
 
-*Comparatie vizuala OCT la nivel ridicat de zgomot.*
+Figura 5.10 prezinta o comparatie vizuala OCT pentru subiectul 9, sectiunea 30, la $\sigma_n = 0.12$.
+
+![Figura 5.10](results/visual_comparisons/opl_subject_09_slice_30_sigma_0.12.png)
+
+*Figura 5.10. Comparatie vizuala OCT pentru subiectul 9, sectiunea 30, la $\sigma_n = 0.12$.*
 
 Aceste imagini completeaza metricile numerice, permitand examinarea modului in care filtrarea influenteaza aspectul straturilor retiniene.
 
-## 5.6. Analiza comparativa si interpretarea rezultatelor
+## 5.7. Analiza comparativa si interpretarea rezultatelor
 
 Rezultatele obtinute pe seturile de date DRIVE si OCT permit evaluarea ipotezei conform careia utilizarea hartilor statistice de probabilitate poate imbunatati conservarea structurilor anatomice fine in timpul reducerii zgomotului.
 Deoarece cele doua seturi de date contin structuri anatomice diferite si utilizeaza protocoale experimentale distincte, valorile PSNR nu sunt comparate direct intre DRIVE si OCT. Analiza urmareste diferentele dintre metode in cadrul fiecarui experiment, precum si consistenta imbunatatirilor observate.
 
-### 5.6.1. Analiza statistica a rezultatelor DRIVE
+### 5.7.1. Analiza statistica a rezultatelor DRIVE
 
 Pentru experimentele DRIVE au fost analizate diferentele dintre metoda Adaptive Smoothed Tuned si doua metode de referinta: Strong Gaussian si Noise-Aware Control.
 
@@ -892,9 +954,14 @@ Analiza a fost realizata pe cele 20 de imagini din setul de test, folosind difer
 Pentru o metrica precum PSNR, imbunatatirea este definita prin:
 
 $$\Delta_i = \text{PSNR}_{\text{adaptiv},i} - \text{PSNR}_{\text{referinta},i}$$
+
 O valoare pozitiva indica un rezultat mai bun al metodei adaptive.
 
 Au fost calculate imbunatatirea medie, mediana, numarul imaginilor cu rezultate pozitive si intervalele de incredere de $95\%$, estimate prin metoda bootstrap.
+
+Tabelul 5.10 prezinta imbunatatirile PSNR pe DRIVE si intervalele de incredere de 95%.
+
+*Tabelul 5.10. Imbunatatirile PSNR pe DRIVE si intervalele de incredere de 95%.*
 
 | Metrica / Comparatie | Imbunatatire medie | IC 95% | Imagini imbunatatite |
 | --- | --- | --- | --- |
@@ -905,9 +972,11 @@ Au fost calculate imbunatatirea medie, mediana, numarul imaginilor cu rezultate 
 | **PSNR vase groase** (Strong Gaussian) | +0.136 dB | [0.075, 0.205] | 17/20 |
 | **PSNR vase groase** (Noise-Aware Control) | +0.021 dB | [0.0004, 0.041] | 13/20 |
 
-![Intervale de incredere pentru vasele sanguine](results/figures/drive/final/vessel_thickness_confidence_intervals.png)
+Figura 5.11 prezinta imbunatatirile PSNR pentru vasele subtiri si groase, cu intervale de incredere de 95%.
 
-*Imbunatatirile PSNR pentru vasele subtiri si groase, impreuna cu intervalele de incredere de 95%.*
+![Figura 5.11](results/figures/drive/final/vessel_thickness_confidence_intervals.png)
+
+*Figura 5.11. Imbunatatirile PSNR pentru vasele subtiri si groase, cu intervale de incredere de 95%.*
 
 Rezultatele indica imbunatatiri pozitive pentru toate categoriile vasculare analizate.
 Pentru PSNR vascular, intervalele de incredere sunt pozitive in ambele comparatii, ceea ce sustine existenta unui avantaj consistent al metodei adaptive pe setul de test.
@@ -921,11 +990,17 @@ Imbunatatirea de $0.051\text{ dB}$ pentru vasele subtiri sugereaza ca informatia
 Pentru vasele groase, diferenta fata de Noise-Aware Control este mai redusa, de aproximativ $0.021\text{ dB}$, iar intervalul de incredere are limita inferioara apropiata de zero. Prin urmare, avantajul este mai putin pronuntat pentru aceasta categorie.
 
 Pentru evaluarea diferentelor pereche a fost utilizat si testul Wilcoxon. Rezultatele obtinute pentru PSNR vascular sunt:
-* Fata de Strong Gaussian: $p = 0.0000477$.
-* Fata de Noise-Aware Control: $p = 0.0000629$.
+
+- Fata de Strong Gaussian: $p = 0.0000477$.
+- Fata de Noise-Aware Control: $p = 0.0000629$.
+
 Ambele valori sunt sub pragul conventional de $0.05$, indicand diferente statistice semnificative in cadrul esantionului evaluat.
 
 A fost analizata si eroarea de gradient vascular, pentru care valorile mai mici indica rezultate mai bune.
+
+Tabelul 5.11 prezinta analiza diferentelor pereche ale erorii de gradient vascular.
+
+*Tabelul 5.11. Analiza diferentelor pereche ale erorii de gradient vascular.*
 
 | Comparatie | Reducere medie a erorii | IC 95% | Valoare p |
 | --- | --- | --- | --- |
@@ -936,21 +1011,27 @@ Fata de Strong Gaussian, metoda adaptiva obtine o reducere consistenta a erorii 
 In schimb, fata de Noise-Aware Control, diferenta este mai mica, intervalul de incredere include zero, iar valoarea $p$ depaseste pragul de $0.05$.
 Prin urmare, aceasta comparatie nu ofera suficiente dovezi statistice pentru a afirma o imbunatatire consistenta a erorii de gradient fata de metoda de control.
 
-### 5.6.2. Analiza variabilitatii rezultatelor OCT
+### 5.7.2. Analiza variabilitatii rezultatelor OCT
 
 Pentru experimentele OCT a fost analizata diferenta PSNR in regiunea OPL dintre Adaptive V4 si Noise-Aware Control.
 Aceasta comparatie este importanta deoarece permite investigarea contributiei adaptarii spatiale bazate pe harta probabilistica, in raport cu o metoda care ajusteaza filtrarea in functie de nivelul zgomotului, dar utilizeaza o pondere spatial constanta.
 Diferentele au fost calculate pentru cele 22 de sectiuni OCT valide, la fiecare dintre cele trei niveluri de zgomot.
 
-| Nivel zgomot | Diferenta medie PSNR OPL | Abatere standard | Sectiuni imbunatatite |
+Tabelul 5.12 prezinta diferentele PSNR OPL dintre Adaptive V4 si Noise-Aware Control.
+
+*Tabelul 5.12. Diferentele PSNR OPL dintre Adaptive V4 si Noise-Aware Control.*
+
+| Nivel de zgomot | Diferenta medie PSNR OPL | Abatere standard (dB) | Sectiuni imbunatatite |
 | --- | --- | --- | --- |
 | $\sigma_n = 0.04$ | +0.8246 dB | 0.4923 | 21/22 |
 | $\sigma_n = 0.08$ | +0.1024 dB | 0.1676 | 17/22 |
 | $\sigma_n = 0.12$ | -0.0003 dB | 0.0468 | 11/22 |
 
-![Diferentele PSNR OPL dintre Adaptive V4 si metoda de control](mdPics/oct_v4_vs_control_report.png)
+Figura 5.12 prezinta diferenta medie de PSNR OPL dintre Adaptive V4 si Noise-Aware Control, pentru cele trei niveluri de zgomot.
 
-* Diferenta medie PSNR OPL dintre Adaptive V4 si Noise-Aware Control pentru cele trei niveluri de zgomot.*
+![Figura 5.12](mdPics/oct_v4_vs_control_report.png)
+
+*Figura 5.12. Diferenta medie PSNR OPL dintre Adaptive V4 si Noise-Aware Control, pentru cele trei niveluri de zgomot.*
 
 La nivelul redus de zgomot, metoda Adaptive V4 obtine o imbunatatire medie de aproximativ 0.825 dB. Rezultatele sunt mai bune in 21 dintre cele 22 de sectiuni evaluate.
 Aceasta observatie indica faptul ca, atunci cand zgomotul este redus, utilizarea hartii probabilistice permite protejarea mai eficienta a regiunii OPL.
@@ -959,6 +1040,7 @@ La nivelul intermediar, imbunatatirea medie scade la aproximativ 0.102 dB, iar m
 
 La nivelul ridicat de zgomot, diferenta medie este practic nula, iar metoda adaptiva obtine rezultate mai bune in 11 dintre cele 22 de sectiuni.
 Aceasta evolutie poate fi explicata prin mecanismul de adaptare la zgomot introdus in varianta V4:
+
 $$w(x,y) = P(x,y) \cdot e^{-k\sigma_n}$$
 
 Pe masura ce nivelul zgomotului creste, ponderea filtrarii slabe este redusa, iar rezultatul se apropie de cel obtinut prin filtrarea Gaussiana puternica.
@@ -966,7 +1048,7 @@ Prin urmare, la zgomot ridicat, contributia hartii probabilistice devine mai mic
 
 Trebuie mentionat ca cele 22 de sectiuni provin de la numai doi subiecti. Sectiunile aceluiasi subiect nu pot fi considerate complet independente din punct de vedere statistic, astfel incat rezultatele reprezinta o evaluare preliminara si nu permit concluzii ferme privind generalizarea la nivel de pacient.
 
-### 5.6.3. Interpretarea comparativa a rezultatelor
+### 5.7.3. Interpretarea comparativa a rezultatelor
 
 Experimentele DRIVE si OCT evidentiaza comportamente diferite ale filtrarii adaptive, in functie de caracteristicile anatomice ale imaginilor si de intensitatea zgomotului.
 
@@ -978,7 +1060,7 @@ Din punct de vedere metodologic, comparatiile cu Noise-Aware Control permit inve
 
 Comparatia cu metodele existente in literatura ramane una conceptuala, deoarece studiile analizate utilizeaza seturi de date si protocoale experimentale diferite. Rezultatele obtinute evidentiaza potentialul utilizarii informatiilor anatomice statistice pentru ghidarea filtrarii, fara a demonstra superioritatea generala fata de alte metode de reducere a zgomotului.
 
-## 5.7. Limitarile studiului 
+## 5.8. Limitarile studiului
 
 Desi rezultatele experimentale indica faptul ca hartile statistice de probabilitate pot contribui la conservarea structurilor anatomice fine, studiul prezinta cateva limitari importante.
 
@@ -1000,7 +1082,7 @@ Hartile probabilistice reflecta frecventa aparitiei structurilor in datele de an
 
 ### Alegerea parametrilor
 
-Parametrii metodei, precum \(\alpha\), \(k\) si intensitatea filtrelor Gaussiene, au fost selectati experimental. Configuratiile obtinute nu garanteaza performante similare pe alte seturi de date. In plus, varianta Adaptive V4 utilizeaza nivelul cunoscut al zgomotului, care in aplicatii reale ar trebui estimat automat.
+Parametrii metodei, precum $\alpha$, $k$ si intensitatea filtrelor Gaussiene, au fost selectati experimental. Configuratiile obtinute nu garanteaza performante similare pe alte seturi de date. In plus, varianta Adaptive V4 utilizeaza nivelul cunoscut al zgomotului, care in aplicatii reale ar trebui estimat automat.
 
 ### Limitarile evaluarii si generalizarii
 
@@ -1016,17 +1098,17 @@ In cadrul acestei cercetari a fost dezvoltata si evaluata o metoda adaptiva de r
 
 Experimentele realizate pe imaginile OCT si DRIVE au evidentiat potentialul utilizarii informatiei anatomice pentru conservarea structurilor fine. In cazul imaginilor OCT, performanta metodei variaza in functie de nivelul zgomotului, in timp ce pentru imaginile DRIVE au fost obtinute imbunatatiri reduse, dar relativ consistente la nivelul vaselor de sange.
 
-Rezultatele sustin partial ipoteza cercetarii, indicand faptul ca integrarea informatiei anatomice probabilistice poate contribui la conservarea detaliilor, fara a afecta semnificativ calitatea globala a imaginii. Totusi, rezultatele nu demonstreaza o superioritate generalizata fata de metodele clasice de filtrare.
+Rezultatele sustin partial ipoteza cercetarii, indicand faptul ca integrarea informatiei anatomice probabilistice poate contribui la conservarea detaliilor. Compromisul cu calitatea globala depinde de setul de date si de nivelul zgomotului, in special pentru OCT. Totusi, rezultatele nu demonstreaza o superioritate generalizata fata de metodele clasice de filtrare.
 
 Principala contributie a lucrarii consta in dezvoltarea unei abordari interpretabile, bazate pe informatii anatomice si metode statistice, fara utilizarea retelelor neuronale.
 
 ### Raspunsuri la intrebarile de cercetare
 
--  Utilizarea hartii probabilistice anatomice a permis obtinerea unor imbunatatiri in conservarea structurilor fine, comparativ cu metodele clasice de filtrare, in anumite conditii experimentale.
+- Utilizarea hartii probabilistice anatomice a permis obtinerea unor imbunatatiri in conservarea structurilor fine, comparativ cu metodele clasice de filtrare, in anumite conditii experimentale.
 
--  Comparatia cu metoda Noise-Aware Control indica un potential avantaj al utilizarii informatiei anatomice probabilistice. Totusi, diferentele obtinute sunt reduse si necesita validari suplimentare pentru izolarea contributiei acestei informatii.
+- Comparatia cu metoda Noise-Aware Control indica un potential avantaj al utilizarii informatiei anatomice probabilistice. Totusi, diferentele obtinute sunt reduse si necesita validari suplimentare pentru izolarea contributiei acestei informatii.
 
--  Aplicarea metodei pe imaginile OCT si DRIVE demonstreaza posibilitatea adaptarii acesteia la diferite tipuri de imagini si structuri anatomice. Extinderea la alte modalitati de imagistica medicala necesita investigatii suplimentare.
+- Aplicarea metodei pe imaginile OCT si DRIVE demonstreaza posibilitatea adaptarii acesteia la diferite tipuri de imagini si structuri anatomice. Extinderea la alte modalitati de imagistica medicala necesita investigatii suplimentare.
 
 ## 6.2. Posibile imbunatatiri si dezvoltari ulterioare
 
@@ -1041,7 +1123,6 @@ Metoda propusa poate fi imbunatatita si extinsa prin urmatoarele directii:
 - Construirea unor harti probabilistice pentru alte structuri anatomice fine
 
 Aceste directii pot contribui la cresterea robustetii metodei si la extinderea aplicabilitatii sale in domeniul procesarii imaginilor medicale.
-
 
 # Bibliografie
 
