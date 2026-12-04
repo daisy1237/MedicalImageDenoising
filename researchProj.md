@@ -38,6 +38,9 @@ structurilor anatomice fine.
 - [Journal](https://www.sciencedirect.com/journal/medical-image-analysis)
 - [Guide for Authors](https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors)
 
+Varianta raportului de cercetare adaptata la revista aleasa se poate gasi aici: 
+**[Varianta in format de articol stiintific](researchRedactedProj.md)**
+
 # 1. Introducere
 
 ## 1.1. Contextul si importanta cercetarii
@@ -275,8 +278,6 @@ In a doua etapa, o imagine afectata de zgomot este procesata prin doua variante 
 Rezultatele celor doua filtre sunt combinate in functie de harta probabilistica. In regiunile cu probabilitate ridicata este acordata o pondere mai mare filtrarii slabe, iar in regiunile cu probabilitate redusa este favorizata filtrarea puternica.
 
 ![Fluxul general al metodei propuse](mdPics/figura2.png)
-
-*Figura 4.1. Fluxul general al metodei propuse.*
 
 *Figura 4.1. Fluxul general al metodei propuse.*
 

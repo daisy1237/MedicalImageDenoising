@@ -10,8 +10,14 @@ The implementation uses Python, OpenCV and NumPy, without neural networks.
 
 ## Research project report
 
-A detailed research report, including the theoretical background, proposed methodology, experimental setup, results on DRIVE and OCT datasets, and comparative analysis, is available here:
-**[Read the research report](researchProj.md)**
+A detailed research report, including the theoretical background,
+proposed methodology, experimental setup, results on the DRIVE
+and OCT datasets, and comparative analysis, is available here:
+**[Read the research report](researchProj.md)**. 
+A revised version of the report, formatted as a scientific article
+following the editorial guidelines of Medical Image Analysis,
+is available here:
+**[Read the scientific article](researchRedactedProj.md)**.
 
 ## Datasets
 
@@ -70,35 +76,13 @@ is therefore needed.
 - Pandas
 - scikit-image
 
-## Running the Experiments
-
-Install the required Python dependencies and run the experiments from the project root.
-
-For the final DRIVE evaluation:
-
-```bash
-python -m experiments.evaluateDriveAdaptive
-```
-
-To reproduce the alpha selection using training images:
-
-```bash
-python -m experiments.tuneDriveAlpha
-```
-
-To generate the final figures:
-
-```bash
-python -m experiments.generateDriveFinalFigures
-```
-
-Results and figures are saved in the `results/` directory.
-
 ## Conclusion
 
 The experiments suggest that anatomical probability maps can improve the preservation of fine retinal structures during image denoising.
 
-The improvements are relatively small, and further validation on independent datasets and
+The improvements are relatively small, and further validation
+on independent datasets and under different noise conditions
+is needed to assess the generalizability of the proposed method.
 
 ## Dataset References
 
@@ -118,8 +102,13 @@ Staal, J., Abràmoff, M. D., Niemeijer, M., Viergever, M. A., & van Ginneken, B.
 
 ### RITE Annotations
 
-Hu, Q., Abràmoff, M. D., & Garvin, M. K. (2015). *Automated separation of binary overlapping trees in low-contrast color retinal images*. Medical Image Analysis, 21(1), 1–13.
+Hu, Q., Abràmoff, M. D., & Garvin, M. K. (2013).
+*Automated separation of binary overlapping trees in
+low-contrast color retinal images*.
+MICCAI 2013, 436–443.
 
+- [Dataset](https://eye.medicine.uiowa.edu/rite-dataset)
+- [Publication](https://doi.org/10.1007/978-3-642-40763-5_54)
 - [Publication](https://doi.org/10.1016/j.media.2014.12.006)
 
 ### Dataset Usage
