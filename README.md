@@ -17,7 +17,7 @@ and OCT datasets, and comparative analysis, is available here:
 A revised version of the report, formatted as a scientific article
 following the editorial guidelines of Medical Image Analysis,
 is available here:
-**[Read the scientific article](researchRedactedProj.md)**.
+**[Read the scientific article](researchRedactedMd.md)**.
 
 ## Datasets
 
@@ -75,6 +75,9 @@ is therefore needed.
 - Matplotlib
 - Pandas
 - scikit-image
+- SciPy
+- scikit-learn
+- SimpleITK
 
 ## Conclusion
 
@@ -109,10 +112,150 @@ MICCAI 2013, 436–443.
 
 - [Dataset](https://eye.medicine.uiowa.edu/rite-dataset)
 - [Publication](https://doi.org/10.1007/978-3-642-40763-5_54)
-- [Publication](https://doi.org/10.1016/j.media.2014.12.006)
 
 ### Dataset Usage
 
 The datasets are used for academic research and educational purposes. Original medical images and annotations are not included in this repository.
 
 The Duke OCT dataset prohibits redistribution and commercialization. Users should consult the original dataset sources for applicable usage conditions.
+
+## Running the Experiments
+
+### 1. Project Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/daisy1237/MedicalImageDenoising.git
+cd MedicalImageDenoising
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+All commands below must be executed from the project root.
+
+### 2. Dataset Preparation
+
+Download the DRIVE, RITE and Duke OCT datasets from
+the sources listed in the Dataset References section.
+
+Organize the datasets using the following structure:
+
+```text
+data/
+├── DRIVE/
+│   ├── training/
+│   │   ├── images/
+│   │   ├── 1st_manual/
+│   │   └── mask/
+│   └── test/
+│       ├── images/
+│       ├── mask/
+│       └── rite_manual/
+└── 2015_BOE_Chiu/
+    ├── Subject_01.mat
+    ├── Subject_02.mat
+    ├── ...
+    └── Subject_10.mat
+```
+
+RITE vessel masks must be prepared as binary PNG
+files named `01_rite.png` through `20_rite.png`
+and placed in the `rite_manual/` directory.
+
+Original datasets are not included in the repository
+due to their usage and redistribution conditions.
+
+### 3. Synthetic Experiment
+
+Run the synthetic experiment to illustrate the
+construction of an anatomical probability map
+and the adaptive filtering process:
+
+```bash
+python -m experiments.syntheticExample
+```
+
+This experiment does not require medical datasets.
+
+The generated figure is saved in:
+
+`results/synthetic_example/synthetic_example.png`
+
+### 4. DRIVE Experiments
+
+#### Build the anatomical probability maps
+
+```bash
+python -c "from experiments.buildProbabilityMap import buildDriveProbabilityMaps; buildDriveProbabilityMaps()"
+```
+
+#### Evaluate the probability maps using leave-one-out validation
+
+```bash
+python -c "from experiments.evaluateDriveProbabilityMap import evaluateLeaveOneOut; evaluateLeaveOneOut()"
+```
+
+#### Reproduce the alpha parameter selection
+
+```bash
+python -m experiments.tuneDriveAlpha
+```
+
+#### Run the final adaptive filtering evaluation
+
+```bash
+python -m experiments.evaluateDriveAdaptive
+```
+
+#### Generate final figures and vessel thickness statistics
+
+```bash
+python -m experiments.generateDriveFinalFigures
+```
+
+### 5. OCT Experiments
+
+The final OCT evaluation requires the probability map
+and validity count generated from training subjects 1–8:
+
+- `results/opl_probability_map_v4_train.npy`
+- `results/opl_valid_count_v4_train.npy`
+
+Run the final Adaptive V4 evaluation on test
+subjects 9 and 10:
+
+```bash
+python -c "from experiments.evaluateAdaptiveV4Final import evaluateAdaptiveV4Final; evaluateAdaptiveV4Final()"
+```
+
+Analyze the variability of the results:
+
+```bash
+python -c "from experiments.analyzeFinalVariability import analyzeFinalVariability; analyzeFinalVariability()"
+```
+
+### 6. Results
+
+Experimental results are stored in the `results/`
+directory, including:
+
+- Anatomical probability maps (`.npy`)
+- Individual and aggregated evaluation metrics (`.csv`)
+- Statistical analysis results (`.csv`)
+- Visual comparisons and figures (`.png`)
+
+The experimental methodology, mathematical models
+and interpretation of the results are presented in
+the research report and scientific article.

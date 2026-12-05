@@ -39,7 +39,7 @@ structurilor anatomice fine.
 - [Guide for Authors](https://www.sciencedirect.com/journal/medical-image-analysis/publish/guide-for-authors)
 
 Varianta raportului de cercetare adaptata la revista aleasa se poate gasi aici: 
-**[Varianta in format de articol stiintific](researchRedactedProj.md)**
+**[Varianta in format de articol stiintific](researchRedactedMd.md)**
 
 # 1. Introducere
 

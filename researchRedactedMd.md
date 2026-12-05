@@ -1,6 +1,6 @@
 # Reducerea adaptiva a zgomotului din imaginile medicale utilizand harti probabilistice anatomice
 
-**Autori:** Chis Alexandra Maria
+**Autor:** Chis Alexandra Maria
 **Afiliere:** Universitatea Babes-Bolyai, Facultatea de Matematica si Informatica
 **Autor corespondent:** Chis Alexandra Maria: alexandrachsm@gmail.com
 
@@ -1153,11 +1153,19 @@ Aceasta cercetare nu a beneficiat de finantare externa.
 
 ## Declaratia privind conflictele de interese
 
-Autorii declara ca nu exista conflicte de interese. 
+Autorul declara ca nu exista conflicte de interese. 
 
 ## Consideratii etice
 
 Studiul utilizeaza seturi de date medicale publicate anterior, fara colectarea directa de date de la pacienti.
+
+## Declaratie privind utilizarea inteligentei artificiale generative
+
+In procesul de redactare a lucrarii, autorul a utilizat instrumente
+OpenAI pentru revizuirea si imbunatatirea exprimarii
+si coerentei textului.
+Autorul a verificat continutul rezultat si isi asuma intreaga responsabilitate pentru
+versiunea finala a lucrarii.
 
 ## Bibliografie
 
